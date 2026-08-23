@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robin Asati | Books. Ideas. Stories.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #faf8f5;
+    --card: #ffffff;
+    --text: #111111;
+    --muted: #666666;
+    --accent: #b8864e;
+    --border: #e8e8e8;
+}
+
+.dark {
+    --bg: #0f1115;
+    --card: #171a21;
+    --text: #f4f4f4;
+    --muted: #b4b4b4;
+    --accent: #d4a373;
+    --border: #2d3340;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    transition: background-color .3s ease, color .3s ease;
+}
+
+.container {
+    max-width: 1100px;
+    width: 90%;
+    margin: auto;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    background: rgba(250, 248, 245, .95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 100;
+    border-bottom: 1px solid var(--border);
+    transition: background-color .3s ease, border-color .3s ease;
+}
+
+.dark header {
+    background: rgba(15, 17, 21, .95);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 0;
+}
+
+.logo {
+    font-family: 'Cinzel', 'Cormorant Garamond', 'Source Serif 4', Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--text);
+    line-height: 1.2;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    transition: color 0.2s ease;
+}
+
+.logo:hover {
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+.theme-btn {
+    border: none;
+    background: var(--card);
+    color: var(--text);
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.theme-btn:hover {
+    border-color: var(--accent);
+}
+
+.hero {
+    position: relative;
+    padding: 140px 0 110px 0;
+    text-align: center;
+    background-color: #121418;
+    background-image: linear-gradient(rgba(12, 14, 18, 0.62), rgba(12, 14, 18, 0.78)), url('hero_library_bg.png');
+    background-image: linear-gradient(rgba(12, 14, 18, 0.62), rgba(12, 14, 18, 0.78)), url('assets/images/hero_library_bg.png');
+    background-size: cover;
+    background-position: center 38%;
+    background-repeat: no-repeat;
+    color: #ffffff;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 40px;
+}
+
+.hero h1 {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 4.5rem;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.7);
+}
+
+.hero p {
+    max-width: 720px;
+    margin: auto;
+    font-size: 1.25rem;
+    color: #f1f5f9;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.8);
+    line-height: 1.7;
+}
+
+.hero .btn-primary {
+    background: var(--accent);
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
+.hero .btn-secondary {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.hero .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.28);
+    border-color: rgba(255, 255, 255, 0.65);
+}
+
+.cta {
+    margin-top: 40px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 24px;
+    margin: 8px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s, border-color 0.2s;
+    border: none;
+    font-size: 1rem;
+}
+
+.btn-primary {
+    background: var(--text);
+    color: var(--bg);
+}
+
+.btn-secondary {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+section {
+    padding: 90px 0;
+    border-top: 1px solid var(--border);
+}
+
+.section-title {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 2.4rem;
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+.section-subtitle {
+    color: var(--muted);
+    margin-bottom: 40px;
+    font-size: 1.05rem;
+}
+
+.cards {
+    display: grid;
+    gap: 30px;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.card {
+    background: var(--card);
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.card:hover {
+    border-color: var(--accent);
+}
+
+.book-cover {
+    height: 250px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--accent), #6c4f2d);
+    color: white;
+    margin-bottom: 20px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-align: center;
+    padding: 20px;
+}
+
+.book-cover.dark-cover {
+    background: linear-gradient(135deg, #2d3340, #171a21);
+}
+
+.book-cover-wrap {
+    height: 380px;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 12px;
+}
+
+.book-cover-img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 6px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover .book-cover-img {
+    transform: scale(1.03);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+}
+
+.released-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(16, 185, 129, 0.95);
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.retailer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+    margin-bottom: 20px;
+}
+
+.retailer-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.retailer-btn:hover {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+    transform: translateY(-1px);
+}
+
+.card h3 {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+}
+
+.btn-small {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    border-radius: 6px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    cursor: pointer;
+    font-weight: 500;
+    align-self: flex-start;
+    transition: all 0.2s;
+}
+
+.btn-small:hover {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+}
+
+.essay-search {
+    width: 100%;
+    max-width: 320px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 0.9rem;
+    margin-bottom: 30px;
+}
+
+.essay {
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: padding-left 0.2s;
+}
+
+.essay:hover {
+    padding-left: 8px;
+}
+
+.essay h3 {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 1.4rem;
+    margin-bottom: 5px;
+    color: var(--text);
+}
+
+.essay:hover h3 {
+    color: var(--accent);
+}
+
+.essay span {
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+.essay p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-top: 6px;
+}
+
+.reading-filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.filter-btn {
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.filter-btn.active {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+}
+
+.reading-list {
+    background: var(--card);
+    padding: 30px;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+}
+
+.reading-list ul {
+    list-style: none;
+}
+
+.reading-list li {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.reading-list li:last-child {
+    border-bottom: none;
+}
+
+.now-box {
+    background: var(--card);
+    padding: 35px;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+.now-item p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-top: 4px;
+}
+
+.newsletter {
+    text-align: center;
+    background: var(--card);
+    padding: 60px 30px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+}
+
+.newsletter form {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    max-width: 500px;
+    margin: 20px auto 0 auto;
+    flex-wrap: wrap;
+}
+
+.newsletter input {
+    flex: 1;
+    min-width: 240px;
+    padding: 14px 18px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 0.95rem;
+}
+
+.about {
+    max-width: 900px;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 35px;
+    align-items: start;
+}
+
+.about-photo {
+    width: 100%;
+    max-width: 280px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    object-fit: cover;
+    aspect-ratio: 3/4;
+}
+
+.timeline {
+    margin-top: 30px;
+    background: var(--card);
+    padding: 25px 30px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+}
+
+.timeline div {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.timeline div:last-child {
+    border-bottom: none;
+}
+
+.contact {
+    text-align: center;
+}
+
+.contact-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin: 25px 0 35px 0;
+}
+
+.contact-badge {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 12px 20px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.contact-badge a {
+    color: var(--text);
+    text-decoration: none;
+}
+
+.contact-badge a:hover {
+    color: var(--accent);
+}
+
+.copy-btn {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    cursor: pointer;
+    color: var(--muted);
+}
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 40px;
+}
+
+.contact-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.contact-links a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.contact-form {
+    max-width: 550px;
+    margin: auto;
+    text-align: left;
+    background: var(--card);
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+}
+
+.contact-form input, .contact-form textarea {
+    width: 100%;
+    padding: 12px 15px;
+    margin-top: 6px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 50px 0;
+    border-top: 1px solid var(--border);
+}
+
+/* Modal Styling */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 20px;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-content {
+    background: var(--card);
+    color: var(--text);
+    max-width: 700px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    padding: 35px;
+    position: relative;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+@media(max-width:768px){
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+    .about-photo {
+        max-width: 240px;
+        margin: 0 auto 20px auto;
+    }
+    .hero h1 {
+        font-size: 2.8rem;
+    }
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="container">
+<nav>
+<a href="#" class="logo">Robin Asati</a>
+<div class="nav-links">
+<a href="#books">Books</a>
+<a href="#blog">Blog</a>
+<a href="#reading">Reading</a>
+<a href="#now">Now</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+<button class="theme-btn" onclick="toggleTheme()">🌙 Dark</button>
+</div>
+</nav>
+</div>
+</header>
+
+<section class="hero">
+<div class="container">
+<h1>Books. Ideas. Stories.</h1>
+<p>
+Exploring curiosity, learning, history,
+creativity, and the questions that shape our lives.
+This is my digital home for books, blog, and ongoing projects.
+</p>
+<div class="cta">
+<a href="#books" class="btn btn-primary">Explore Books</a>
+<a href="#blog" class="btn btn-secondary">Read Blog</a>
+</div>
+</div>
+</section>
+
+<section id="books">
+<div class="container">
+<h2 class="section-title">Featured Work</h2>
+<p class="section-subtitle">Published books.</p>
+
+<div class="cards">
+<div class="card">
+<div>
+<div class="book-cover-wrap">
+<img src="assets/images/distance_to_yesterday_1785655951357.jpg" onerror="this.onerror=null; this.src='distance_to_yesterday_1785655951357.jpg';" alt="The Distance to Yesterday Book Cover" class="book-cover-img">
+<span class="released-badge">AVAILABLE NOW</span>
+</div>
+<h3 style="margin-bottom: 4px;">The Distance to Yesterday</h3>
+<div style="font-size: 0.85rem; color: var(--accent); font-weight: 600; margin-bottom: 6px;">By Robin Asati</div>
+<div style="font-size: 0.8rem; color: #b8864e; font-weight: 600; margin-bottom: 12px; font-style: italic;">🏆 Winner of the 21st Century Emily Dickinson Award</div>
+<p style="font-size: 0.93rem; line-height: 1.6;">
+The Distance to Yesterday is a journey through memory, love, and time. In these poems, childhood games return with the scent of rain-soaked paper boats, young love lingers in unspoken silences, and the quiet strength of family echoes through pious stories told at dusk. Balancing nostalgia with reflection, this collection moves from the carefree innocence of youth to the unspoken struggles of adulthood.
+</p>
+
+<div style="margin-top: 12px;">
+<div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--accent); margin-bottom: 6px;">🇮🇳 India</div>
+<div class="retailer-links" style="margin-top: 0; margin-bottom: 12px;">
+<a href="https://link.amazon/B07YsDSl2" target="_blank" rel="noopener noreferrer" class="retailer-btn">🛒 Amazon Paperback</a>
+<a href="https://dl.flipkart.com/s/XTxw8RNNNN" target="_blank" rel="noopener noreferrer" class="retailer-btn">🛍️ Flipkart Paperback</a>
+<a href="https://ebooks.bookleafpub.com/product-page/the-distance-to-yesterday" target="_blank" rel="noopener noreferrer" class="retailer-btn">📱 BookLeaf eBook</a>
+</div>
+
+<div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--accent); margin-bottom: 6px;">🌍 International</div>
+<div class="retailer-links" style="margin-top: 0; margin-bottom: 20px;">
+<a href="https://www.amazon.com/dp/B0G1ZFZSVN" target="_blank" rel="noopener noreferrer" class="retailer-btn">🛒 Amazon US / Global</a>
+<a href="https://www.barnesandnoble.com/w/1148728774" target="_blank" rel="noopener noreferrer" class="retailer-btn">📚 Barnes & Noble</a>
+</div>
+</div>
+</div>
+<button class="btn-small" onclick="openBookModal('distance')">Overview & Excerpt</button>
+</div>
+</div>
+</div>
+</section>
+
+<section id="blog">
+<div class="container">
+<h2 class="section-title">Blog</h2>
+<p class="section-subtitle">Reflections on literature, mythology, philosophy, and stories.</p>
+
+<div class="cards">
+  <div class="card">
+    <div>
+      <div style="font-size: 0.8rem; color: var(--muted); margin-bottom: 6px;">8 min read • August 2026</div>
+      <h3 style="font-size: 1.35rem;">The Mahabharata as a Mirror</h3>
+      <p style="font-size: 0.95rem; line-height: 1.6; color: var(--muted); margin-top: 8px;">
+        The older I get, the less interested I become in reading the Mahabharata as history and the more interested I become in reading it as a map of human nature. Many of the qualities attributed to its characters can be read as symbols...
+      </p>
+    </div>
+    <button class="btn-small" style="margin-top: 15px;" onclick="openEssayModal(0)">Read Essay →</button>
+  </div>
+
+  <div class="card">
+    <div>
+      <div style="font-size: 0.8rem; color: var(--muted); margin-bottom: 6px;">6 min read • Story</div>
+      <h3 style="font-size: 1.35rem;">The Bench That Waited</h3>
+      <p style="font-size: 0.95rem; line-height: 1.6; color: var(--muted); margin-top: 8px;">
+        Every evening at exactly six o’clock, an old man in a faded blue sweater made his way to Riverside Park and sat on the third bench along the path with a small paper bag filled with roasted peanuts...
+      </p>
+    </div>
+    <button class="btn-small" style="margin-top: 15px;" onclick="openEssayModal(1)">Read Story →</button>
+  </div>
+</div>
+
+</div>
+</section>
+
+<section id="reading">
+<div class="container">
+<h2 class="section-title">Reading List</h2>
+<p class="section-subtitle">Books that have deeply shaped my worldview and ongoing research.</p>
+
+<div class="reading-filters">
+<button class="filter-btn active" onclick="filterReading('reading', this)">📖 Currently Reading</button>
+<button class="filter-btn" onclick="filterReading('completed', this)">✅ Completed</button>
+</div>
+
+<div class="reading-list">
+<ul id="readingUl">
+<li data-status="reading">
+<span>📖 <strong>Sharp Objects</strong> <span style="color:var(--muted); font-size:0.9rem;">by Gillian Flynn</span></span>
+<span style="font-size:0.8rem; background: rgba(184,134,78,0.15); color:var(--accent); padding:3px 10px; border-radius:12px; font-weight:600;">Reading Now</span>
+</li>
+<li data-status="completed" style="display: none;">
+<span>📖 <strong>Rebecca</strong> <span style="color:var(--muted); font-size:0.9rem;">by Daphne du Maurier (1938)</span></span>
+<span style="color:#f59e0b; font-size:0.9rem;">★★★★★</span>
+</li>
+<li data-status="completed" style="display: none;">
+<span>📖 <strong>The Talented Mr. Ripley</strong> <span style="color:var(--muted); font-size:0.9rem;">by Patricia Highsmith (1955)</span></span>
+<span style="color:#f59e0b; font-size:0.9rem;">★★★★★</span>
+</li>
+<li data-status="completed" style="display: none;">
+<span>📖 <strong>The Silence of the Lambs</strong> <span style="color:var(--muted); font-size:0.9rem;">by Thomas Harris (1988)</span></span>
+<span style="color:#f59e0b; font-size:0.9rem;">★★★★★</span>
+</li>
+<li data-status="completed" style="display: none;">
+<span>📖 <strong>The Silent Patient</strong> <span style="color:var(--muted); font-size:0.9rem;">by Alex Michaelides (2019)</span></span>
+<span style="color:#f59e0b; font-size:0.9rem;">★★★★★</span>
+</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="now">
+<div class="container">
+<h2 class="section-title">What I'm Doing Now</h2>
+
+<div class="now-box" style="display: block;">
+<p style="font-size: 1.05rem; line-height: 1.8;">
+I'm currently developing a psychological thriller that explores the fragile relationship between memory, truth, and identity. While the details remain under wraps, the story promises suspense, psychological tension, and characters whose greatest enemy may be their own mind.
+</p>
+</div>
+</div>
+</section>
+
+<section id="about">
+<div class="container">
+<div class="about">
+<h2 class="section-title">About</h2>
+
+<div class="about-grid">
+<div class="about-text">
+<p>
+I’m a writer and lifelong reader fascinated by ideas and the ways they shape the world. My work draws on a wide range of interests, including history, creativity, and learning, but I’m less interested in disciplines themselves than in the questions that connect them. Reading widely and thinking deeply are central to my approach, and much of my writing begins with a desire to understand something more clearly.
+</p>
+
+<p style="margin-top: 15px; color: var(--muted);">
+This website is a home for my books, general musings, notes, and ongoing projects. It serves as a record of ideas explored, questions pursued, and lessons gathered through years of reading, writing, and study.
+</p>
+
+<div class="timeline">
+<h4 style="font-size:0.85rem; text-transform:uppercase; letter-spacing:1px; color:var(--muted); margin-bottom:10px;">Journey & Milestones</h4>
+<div>
+<strong>2025</strong> — First book published
+</div>
+<div>
+<strong>2026</strong> — Launched robinasati.com
+</div>
+</div>
+</div>
+
+<div class="about-image-wrapper">
+<img src="assets/images/robin_photo.jpg" onerror="this.onerror=null; this.src='robin_photo.jpg';" alt="Robin Asati" class="about-photo">
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<div class="newsletter">
+<h2 class="section-title">The Curious Mind Newsletter</h2>
+<p>
+Occasional notes about books, ideas,
+writing and things worth thinking about.
+</p>
+
+<form id="newsletterForm" onsubmit="handleNewsletter(event)">
+<input type="email" id="newsletterEmail" placeholder="Enter your email address" required>
+<button type="submit" class="btn btn-primary" style="margin: 0;">Subscribe</button>
+</form>
+<div id="newsletterSuccess" style="display:none; margin-top:20px; color:#10b981; font-weight:600;">
+Thank you for subscribing! Look out for your first letter soon.
+</div>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<div class="container">
+<div class="contact">
+<h2 class="section-title">Contact</h2>
+<p style="color: var(--muted);">Have a question, feedback, or want to collaborate? I'd love to hear from you.</p>
+
+<div class="contact-badges">
+<div class="contact-badge">
+✉️ <a href="mailto:robinasati.author@gmail.com">robinasati.author@gmail.com</a>
+<button class="copy-btn" onclick="copyText('robinasati.author@gmail.com', this)">Copy</button>
+</div>
+</div>
+
+<div class="contact-links">
+<a href="https://www.linkedin.com/in/robin-asati-31274a20?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+</a>
+<a href="https://x.com/robinasati?s=11" target="_blank" rel="noopener noreferrer" aria-label="X" title="X (Twitter)">
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+</a>
+<a href="https://www.instagram.com/robinasati?igsh=MWZwbHIxdGJteHQ3Yg%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+</a>
+</div>
+
+<div class="contact-form">
+<h3 style="font-family:'Source Serif 4',serif; margin-bottom:15px;">Send a Direct Message</h3>
+<form onsubmit="handleContact(event)">
+<label style="font-size:0.8rem; font-weight:600; color:var(--muted); text-transform:uppercase;">Your Name</label>
+<input type="text" placeholder="Jane Doe" required>
+
+<label style="font-size:0.8rem; font-weight:600; color:var(--muted); text-transform:uppercase;">Your Email</label>
+<input type="email" placeholder="jane@example.com" required>
+
+<label style="font-size:0.8rem; font-weight:600; color:var(--muted); text-transform:uppercase;">Message</label>
+<textarea rows="4" placeholder="Hello Robin..." required></textarea>
+
+<button type="submit" class="btn btn-primary" style="margin:0; width:100%;">Send Message</button>
+</form>
+<div id="contactSuccess" style="display:none; margin-top:15px; color:#10b981; font-weight:600; text-align:center;">
+Message sent successfully! Robin will get back to you shortly.
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<footer>
+<div class="container">
+<p style="font-family:'Source Serif 4',serif; font-size:1.4rem; font-weight:700; color:var(--text);">Robin Asati</p>
+<p>Books. Ideas. Stories.</p>
+<br>
+<p>© 2026 Robin Asati</p>
+</div>
+</footer>
+
+<!-- Book Modal -->
+<div id="bookModal" class="modal-overlay" onclick="closeModalOnOverlay(event, 'bookModal')">
+<div class="modal-content">
+<button class="modal-close" onclick="closeModal('bookModal')">✕</button>
+<div id="bookModalBody"></div>
+</div>
+</div>
+
+<!-- Essay Modal -->
+<div id="essayModal" class="modal-overlay" onclick="closeModalOnOverlay(event, 'essayModal')">
+<div class="modal-content">
+<button class="modal-close" onclick="closeModal('essayModal')">✕</button>
+<div id="essayModalBody"></div>
+</div>
+</div>
+
+<script>
+function toggleTheme() {
+    document.body.classList.toggle('dark');
+    const btn = document.querySelector('.theme-btn');
+    if (document.body.classList.contains('dark')) {
+        btn.innerHTML = '☀️ Light';
+        localStorage.setItem('theme', 'dark');
+    } else {
+        btn.innerHTML = '🌙 Dark';
+        localStorage.setItem('theme', 'light');
+    }
+}
+
+if (localStorage.getItem('theme') === 'dark') {
+    document.body.classList.add('dark');
+    document.querySelector('.theme-btn').innerHTML = '☀️ Light';
+}
+
+function copyText(text, btn) {
+    navigator.clipboard.writeText(text);
+    const originalText = btn.innerText;
+    btn.innerText = 'Copied!';
+    btn.style.color = '#10b981';
+    setTimeout(() => {
+        btn.innerText = originalText;
+        btn.style.color = 'var(--muted)';
+    }, 2000);
+}
+
+function filterEssays() {
+    const query = document.getElementById('essaySearch').value.toLowerCase();
+    const essays = document.querySelectorAll('#essayList .essay');
+    essays.forEach(e => {
+        const title = e.getAttribute('data-title') || '';
+        const text = e.innerText.toLowerCase();
+        if (title.includes(query) || text.includes(query)) {
+            e.style.display = 'block';
+        } else {
+            e.style.display = 'none';
+        }
+    });
+}
+
+function filterReading(status, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    
+    const items = document.querySelectorAll('#readingUl li');
+    items.forEach(li => {
+        if (status === 'all' || li.getAttribute('data-status') === status) {
+            li.style.display = 'flex';
+        } else {
+            li.style.display = 'none';
+        }
+    });
+}
+
+const essayData = [
+    {
+        title: "The Mahabharata as a Mirror",
+        meta: "8 min read • August 2026 • Philosophy & Epics",
+        content: `<p style="margin-bottom: 16px;">The older I get, the less interested I become in reading the Mahabharata as history and the more interested I become in reading it as a map of human nature.</p>
+
+        <p style="margin-bottom: 16px;">Perhaps this is why the epic continues to endure. It is not because it provides definitive answers, but because its characters seem to contain more than one truth. Every generation discovers its own Mahabharata. Every reader finds a different lesson hidden beneath the familiar story.</p>
+
+        <p style="margin-bottom: 24px;">Many of the qualities attributed to its characters can be read not merely as facts, but as symbols. Viewed through this lens, the epic transforms from a tale of kings and warriors into a meditation on human strengths and failures.</p>
+
+        <h3 style="font-family:'Source Serif 4',serif; margin-top:28px; margin-bottom:12px; font-size:1.35rem; color:var(--text);">Take Dhritarashtra.</h3>
+
+        <p style="margin-bottom: 16px;">We are told he was blind. Yet his deeper blindness may have had little to do with his eyes. He was surrounded by signs of injustice. He knew the ambitions of Duryodhana, witnessed the humiliation of Draupadi, and understood the consequences of remaining silent. Yet at crucial moments, he chose inaction over responsibility.</p>
+
+        <p style="margin-bottom: 24px;">The blindness that destroyed his kingdom was not an inability to see. It was an inability to confront truths that threatened those he loved. In that sense, Dhritarashtra becomes less a historical king and more a symbol of every parent, leader, or citizen who recognizes wrongdoing but lacks the courage to oppose it.</p>
+
+        <h3 style="font-family:'Source Serif 4',serif; margin-top:28px; margin-bottom:12px; font-size:1.35rem; color:var(--text);">Gandhari's Blindfold</h3>
+
+        <p style="margin-bottom: 16px;">Gandhari's blindfold acquires a different meaning as well.</p>
+
+        <p style="margin-bottom: 16px;">Tradition celebrates it as a gesture of devotion, but it can also be interpreted as a metaphor for voluntary ignorance. There are realities we sometimes refuse to acknowledge because they are inconvenient, painful, or disruptive. The blindfold becomes a symbol of self-imposed limitation, of the human tendency to avoid truths that demand action.</p>
+
+        <p style="margin-bottom: 24px;">Seen this way, Gandhari and Dhritarashtra embody two different forms of blindness: one born of attachment, the other born of choice.</p>
+
+        <h3 style="font-family:'Source Serif 4',serif; margin-top:28px; margin-bottom:12px; font-size:1.35rem; color:var(--text);">Karna's Struggle</h3>
+
+        <p style="margin-bottom: 16px;">Karna's story reveals another kind of struggle.</p>
+
+        <p style="margin-bottom: 16px;">His life is often framed as a tragedy caused by fate, misfortune, and curses. Yet what follows him throughout the epic is not merely bad luck. It is a profound sense of exclusion. Despite his extraordinary talent, he remains haunted by questions of identity and belonging. Every insult leaves a scar. Every achievement becomes an attempt to prove his worth.</p>
+
+        <p style="margin-bottom: 24px;">Perhaps Karna's curses are symbolic rather than supernatural. They represent the invisible burdens people carry from childhood, burdens that influence decisions long after the original wounds have faded. Talent alone is rarely enough to overcome unresolved hurt. Some battles are fought not against enemies but against the stories we tell ourselves about who we are.</p>
+
+        <h3 style="font-family:'Source Serif 4',serif; margin-top:28px; margin-bottom:12px; font-size:1.35rem; color:var(--text);">Duryodhana & Comparison</h3>
+
+        <p style="margin-bottom: 16px;">Duryodhana, too, appears differently under this reading.</p>
+
+        <p style="margin-bottom: 16px;">He is often remembered as the villain of the epic, yet his defining trait may not be cruelty alone. It may be comparison.</p>
+
+        <p style="margin-bottom: 16px;">He grows up measuring himself against the Pandavas. Their success becomes his grievance. Their strength becomes his insecurity. Their achievements become evidence of his own inadequacy.</p>
+
+        <p style="margin-bottom: 24px;">Comparison transforms abundance into scarcity. It convinces a person that another's rise is somehow their loss. Duryodhana's tragedy lies in his inability to celebrate his own strengths because he is consumed by someone else's. The seeds of destruction are planted long before the war begins.</p>
+
+        <h3 style="font-family:'Source Serif 4',serif; margin-top:28px; margin-bottom:12px; font-size:1.35rem; color:var(--text);">Kurukshetra as the Human Mind</h3>
+
+        <p style="margin-bottom: 16px;">And then there is Kurukshetra itself.</p>
+
+        <p style="margin-bottom: 16px;">The most compelling interpretation of the battlefield may be that it exists nowhere and everywhere at the same time.</p>
+
+        <p style="margin-bottom: 16px;">The war is fought whenever principle clashes with ambition, whenever duty confronts desire, whenever conscience struggles against convenience. The Pandavas and Kauravas become competing impulses within the human mind. The battle is not between two families but between two possibilities of being.</p>
+
+        <p style="margin-bottom: 16px;">In that sense, every life contains its own Kurukshetra.</p>
+
+        <p style="margin-bottom: 24px;">The Bhagavad Gita then ceases to be merely advice given to a warrior before battle. It becomes guidance for navigating uncertainty, moral conflict, fear, and responsibility. The battlefield is internal long before it becomes external.</p>
+
+        <h3 style="font-family:'Source Serif 4',serif; margin-top:28px; margin-bottom:12px; font-size:1.35rem; color:var(--text);">A Mirror for Us</h3>
+
+        <p style="margin-bottom: 16px;">This symbolic reading does not seek to replace the traditional Mahabharata. Rather, it exists alongside it. Great works survive because they can be understood at multiple levels simultaneously. Their characters remain alive because they continue to resemble us.</p>
+
+        <ul style="margin: 20px 0 24px 0; padding-left: 0; line-height: 2; list-style-type: none;">
+          <li style="margin-bottom: 8px;">• <strong>A blind king</strong> becomes moral blindness.</li>
+          <li style="margin-bottom: 8px;">• <strong>A blindfold</strong> becomes chosen ignorance.</li>
+          <li style="margin-bottom: 8px;">• <strong>A curse</strong> becomes emotional baggage.</li>
+          <li style="margin-bottom: 8px;">• <strong>A villain</strong> becomes the destructive power of comparison.</li>
+          <li style="margin-bottom: 8px;">• <strong>A battlefield</strong> becomes the human conscience.</li>
+        </ul>
+
+        <p style="margin-bottom: 16px;">The Mahabharata remains relevant not because it describes an ancient world, but because it describes us. Its kingdoms may have disappeared, its warriors may belong to legend, but the struggles they embody continue to unfold in homes, workplaces, institutions, and minds every day.</p>
+
+        <p style="margin-bottom: 16px;">Perhaps that is why we keep returning to it. We do not read the Mahabharata to learn what happened long ago.</p>
+
+        <p style="font-weight: 600; color: var(--accent); font-size: 1.1rem; margin-top: 15px;">We read it to understand what is happening within us now.</p>`
+    },
+    {
+        title: "The Bench That Waited",
+        meta: "6 min read • Story",
+        content: `<p style="margin-bottom: 16px;">Every evening at exactly six o’clock, an old man in a faded blue sweater made his way to Riverside Park and sat on the third bench along the path. He never carried a newspaper, a phone, or a book. The only thing he brought was a small paper bag filled with roasted peanuts. People often noticed him. Adults assumed he was lonely. Children preferred to believe he was magical. The pigeons, however, seemed interested only in the peanuts.</p>
+
+        <p style="margin-bottom: 16px;">One rainy Tuesday, a little girl stopped in front of his bench and asked, “Who are you waiting for?” The old man smiled warmly and replied, “Someone who may never come.” The girl frowned. “Then why wait?” For a moment, he looked down the empty path stretching through the park. “Because once upon a time,” he said softly, “someone waited for me.” The answer seemed to puzzle her, but when he offered her a handful of peanuts, she accepted them as though they were precious jewels.</p>
+
+        <p style="margin-bottom: 16px;">The next day, she returned. Then she came back again the day after that. Before long, she began bringing him drawings. One was of a bright yellow cat. Another showed a crooked rainbow bending awkwardly across the page. Her favorite was a tree with purple leaves. When he asked why the leaves were purple, she shrugged and said, “Trees must get bored of being green.” The old man laughed, and the drawing earned a place among his treasured possessions.</p>
+
+        <p style="margin-bottom: 16px;">Weeks turned into months. They rarely spoke for long, yet neither seemed to mind. Children rarely need endless conversations to feel understood, and old men often appreciate companionship that exists comfortably in silence. Together, they shared the bench, fed the pigeons, and watched the seasons change around them.</p>
+
+        <p style="margin-bottom: 16px;">Then one winter evening, she did not come. The next day passed without her appearing. Then another. Soon, an entire week slipped by. The old man still arrived at six o’clock every evening, but the third bench felt larger than it once had. Even the pigeons seemed to sense the absence.</p>
+
+        <p style="margin-bottom: 16px;">Spring eventually returned, bringing flowers, sunshine, and unfamiliar faces to the park. Life continued as it always does. Then one afternoon, years later, a young woman approached the bench holding the hand of a small boy. She smiled uncertainly and said, “You probably won’t remember me.” The old man looked up. Without another word, she unfolded a worn, crumpled drawing. It was a tree with purple leaves.</p>
+
+        <p style="margin-bottom: 16px;">Recognition immediately brightened his face.</p>
+
+        <p style="margin-bottom: 16px;">“I had to move away,” she explained. “But my mother kept every drawing I ever made. Before she passed away, she told me there was one person I should come back and thank.” The old man gently touched the edge of the paper. “Thank me for what?” he asked.</p>
+
+        <p style="margin-bottom: 16px;">“For teaching me that showing up matters,” she said. “That caring isn’t always something you say. Sometimes it’s something you do.”</p>
+
+        <p style="margin-bottom: 16px;">The old man chuckled softly. “I don’t remember teaching that lesson.”</p>
+
+        <p style="margin-bottom: 16px;">“You didn’t,” she replied. “You lived it.”</p>
+
+        <p style="margin-bottom: 16px;">She placed a fresh paper bag of roasted peanuts beside him. “My son asked me this morning why we were coming here,” she continued.</p>
+
+        <p style="margin-bottom: 16px;">“What did you tell him?”</p>
+
+        <p style="margin-bottom: 16px;">“I told him we were visiting someone who kept a promise he never made.”</p>
+
+        <p style="margin-bottom: 16px;">The little boy climbed onto the bench between them and looked eagerly at the pigeons gathering nearby. “Can I feed them?” he asked.</p>
+
+        <p style="margin-bottom: 16px;">The old man nodded. “Of course. But save a few peanuts for tomorrow.”</p>
+
+        <p style="margin-bottom: 16px;">The boy grinned. “Are you coming back tomorrow?”</p>
+
+        <p style="margin-bottom: 16px;">The old man looked around the park, taking in the familiar paths, the swaying trees, and the bench that had witnessed so much of his life. Then he smiled.</p>
+
+        <p style="margin-bottom: 16px;">“I’ve been coming back for twenty-three years.”</p>
+
+        <p style="margin-bottom: 16px;">“Then I’ll come too,” the boy said.</p>
+
+        <p style="margin-bottom: 16px;">As the pigeons fluttered around their feet, the old man realized something he had never understood before. For years, he believed he was waiting for someone. But somewhere along the way, the waiting had changed into something else. He was no longer sitting on that bench because he hoped someone would return. He sat there because his presence had become part of other people’s stories.</p>
+
+        <p style="margin-bottom: 16px;">And in that quiet moment, surrounded by laughter, memories, and the promise of tomorrow, he understood that becoming the reason someone returns is sometimes a far happier ending than the one you were waiting for.</p>`
+    }
+];
+
+function openEssayModal(index) {
+    const essay = essayData[index];
+    const body = document.getElementById('essayModalBody');
+    body.innerHTML = `
+        <div style="font-size:0.85rem; color:var(--muted); margin-bottom:10px;">${essay.meta}</div>
+        <h2 style="font-family:'Source Serif 4',serif; font-size:2rem; margin-bottom:20px;">${essay.title}</h2>
+        <div style="font-size:1.05rem; line-height:1.8;">${essay.content}</div>
+    `;
+    document.getElementById('essayModal').classList.add('active');
+}
+
+function openBookModal(type) {
+    const body = document.getElementById('bookModalBody');
+    body.innerHTML = `
+        <div style="display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; margin-bottom: 20px;">
+          <img src="assets/images/distance_to_yesterday_1785655951357.jpg" onerror="this.onerror=null; this.src='distance_to_yesterday_1785655951357.jpg';" alt="The Distance to Yesterday" style="width: 150px; height: 220px; object-fit: contain; background: var(--bg); border-radius: 10px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.1);" />
+          <div style="flex: 1; min-width: 220px;">
+            <div style="font-size:0.85rem; color:#10b981; font-weight:700; text-transform:uppercase; margin-bottom:5px;">AVAILABLE NOW • RELEASED</div>
+            <h2 style="font-family:'Source Serif 4',serif; font-size:2rem; margin-bottom:5px;">The Distance to Yesterday</h2>
+            <div style="font-size:1rem; color:var(--accent); font-weight:600; margin-bottom:6px;">By Robin Asati</div>
+            <div style="font-size:0.85rem; color:#b8864e; font-weight:600; margin-bottom:12px; font-style:italic;">🏆 Winner of the 21st Century Emily Dickinson Award</div>
+            <p style="font-style:italic; color:var(--muted); font-size:0.95rem;">"A journey through memory, love, and time."</p>
+          </div>
+        </div>
+
+        <p style="line-height:1.8; margin-bottom:20px; font-size:1.05rem;">
+        The Distance to Yesterday is a journey through memory, love, and time. In these poems, childhood games return with the scent of rain-soaked paper boats, young love lingers in unspoken silences, and the quiet strength of family echoes through pious stories told at dusk. Balancing nostalgia with reflection, this collection moves from the carefree innocence of youth to the unspoken struggles of adulthood. With a voice both tender and contemplative, Robin Asati captures the fragments of life that never truly leave us - they wait quietly, like shadows and whispers, ready to be remembered.
+        </p>
+
+        <div style="background:var(--bg); padding:20px; border-radius:12px; border:1px solid var(--border); margin-bottom:25px;">
+          <strong style="font-family:'Source Serif 4',serif; font-size:1.1rem; color:var(--text);">CHAPTER ONE EXCERPT:</strong>
+          <p style="font-family:'Source Serif 4',serif; font-style:italic; margin-top:10px; line-height:1.8; color:var(--text);">
+          "Memory is not a museum of static relics; it is an active tide. On certain quiet evenings, the distance between where you stand today and yesterday collapses into the span of a single breath..."
+          </p>
+        </div>
+
+        <div style="margin-top:20px;">
+          <div style="font-size:0.8rem; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; color:var(--accent); margin-bottom:8px;">🇮🇳 Buy in India</div>
+          <div class="retailer-links" style="margin-top:0; margin-bottom:15px;">
+            <a href="https://link.amazon/B07YsDSl2" target="_blank" rel="noopener noreferrer" class="retailer-btn" style="padding:8px 14px; font-size:0.85rem;">🛒 Amazon Paperback</a>
+            <a href="https://dl.flipkart.com/s/XTxw8RNNNN" target="_blank" rel="noopener noreferrer" class="retailer-btn" style="padding:8px 14px; font-size:0.85rem;">🛍️ Flipkart Paperback</a>
+            <a href="https://ebooks.bookleafpub.com/product-page/the-distance-to-yesterday" target="_blank" rel="noopener noreferrer" class="retailer-btn" style="padding:8px 14px; font-size:0.85rem;">📱 BookLeaf eBook</a>
+          </div>
+
+          <div style="font-size:0.8rem; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; color:var(--accent); margin-bottom:8px;">🌍 Buy Internationally</div>
+          <div class="retailer-links" style="margin-top:0;">
+            <a href="https://www.amazon.com/dp/B0G1ZFZSVN" target="_blank" rel="noopener noreferrer" class="retailer-btn" style="padding:8px 14px; font-size:0.85rem;">🛒 Amazon (Global)</a>
+            <a href="https://www.barnesandnoble.com/w/1148728774" target="_blank" rel="noopener noreferrer" class="retailer-btn" style="padding:8px 14px; font-size:0.85rem;">📚 Barnes & Noble</a>
+          </div>
+        </div>
+    `;
+    document.getElementById('bookModal').classList.add('active');
+}
+
+function closeModal(id) {
+    document.getElementById(id).classList.remove('active');
+}
+
+function closeModalOnOverlay(e, id) {
+    if (e.target.id === id) {
+        closeModal(id);
+    }
+}
+
+function handleNewsletter(e) {
+    e.preventDefault();
+    document.getElementById('newsletterForm').style.display = 'none';
+    document.getElementById('newsletterSuccess').style.display = 'block';
+}
+
+function handleContact(e) {
+    e.preventDefault();
+    e.target.reset();
+    document.getElementById('contactSuccess').style.display = 'block';
+}
+</script>
+</body>
+</html>
