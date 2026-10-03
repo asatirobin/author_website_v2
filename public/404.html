@@ -127,13 +127,12 @@ nav {
 
 .hero {
     position: relative;
-    padding: 140px 0 110px 0;
+    padding: 150px 0 120px 0;
     text-align: center;
     background-color: #121418;
-    background-image: linear-gradient(rgba(12, 14, 18, 0.62), rgba(12, 14, 18, 0.78)), url('hero_library_bg.png');
-    background-image: linear-gradient(rgba(12, 14, 18, 0.62), rgba(12, 14, 18, 0.78)), url('assets/images/hero_library_bg.png');
+    background-image: linear-gradient(180deg, rgba(10, 12, 16, 0.42) 0%, rgba(10, 12, 16, 0.52) 55%, rgba(10, 12, 16, 0.82) 100%), url('assets/images/hero_library_bg.png');
     background-size: cover;
-    background-position: center 38%;
+    background-position: center 42%;
     background-repeat: no-repeat;
     color: #ffffff;
     border-bottom: 1px solid var(--border);
@@ -958,22 +957,21 @@ Thank you for subscribing! Look out for your first letter soon.
 </div>
 
 <div class="contact-form">
-<h3 style="font-family:'Source Serif 4',serif; margin-bottom:15px;">Send a Direct Message</h3>
-<form onsubmit="handleContact(event)">
-<label style="font-size:0.8rem; font-weight:600; color:var(--muted); text-transform:uppercase;">Your Name</label>
-<input type="text" placeholder="Jane Doe" required>
+<h3 style="font-family:'Source Serif 4',serif; margin-bottom:8px;">Send a Direct Message</h3>
+<p style="font-size:0.85rem; color:var(--muted); margin-bottom:18px;">Direct messages are forwarded straight to Robin's inbox at <strong style="color:var(--text);">robinasati.author@gmail.com</strong>.</p>
+<form id="directContactForm" onsubmit="handleContact(event)">
+<label for="contactName" style="font-size:0.8rem; font-weight:600; color:var(--muted); text-transform:uppercase;">Your Name</label>
+<input type="text" id="contactName" name="name" placeholder="Jane Doe" required>
 
-<label style="font-size:0.8rem; font-weight:600; color:var(--muted); text-transform:uppercase;">Your Email</label>
-<input type="email" placeholder="jane@example.com" required>
+<label for="contactEmail" style="font-size:0.8rem; font-weight:600; color:var(--muted); text-transform:uppercase;">Your Email</label>
+<input type="email" id="contactEmail" name="email" placeholder="jane@example.com" required>
 
-<label style="font-size:0.8rem; font-weight:600; color:var(--muted); text-transform:uppercase;">Message</label>
-<textarea rows="4" placeholder="Hello Robin..." required></textarea>
+<label for="contactMessage" style="font-size:0.8rem; font-weight:600; color:var(--muted); text-transform:uppercase;">Message</label>
+<textarea id="contactMessage" name="message" rows="4" placeholder="Hello Robin..." required></textarea>
 
-<button type="submit" class="btn btn-primary" style="margin:0; width:100%;">Send Message</button>
+<button type="submit" id="contactSubmitBtn" class="btn btn-primary" style="margin:0; width:100%;">Send Message</button>
 </form>
-<div id="contactSuccess" style="display:none; margin-top:15px; color:#10b981; font-weight:600; text-align:center;">
-Message sent successfully! Robin will get back to you shortly.
-</div>
+<div id="contactStatus" style="display:none; margin-top:16px; padding:12px 16px; border-radius:8px; font-size:0.9rem; text-align:center; line-height:1.5;"></div>
 </div>
 
 </div>
@@ -1247,16 +1245,87 @@ function closeModalOnOverlay(e, id) {
     }
 }
 
-function handleNewsletter(e) {
+async function handleNewsletter(e) {
     e.preventDefault();
+    const emailInput = document.getElementById('newsletterEmail');
+    const email = emailInput.value.trim();
+    const btn = e.target.querySelector('button');
+    if (btn) {
+        btn.disabled = true;
+        btn.innerText = 'Subscribing...';
+    }
+    try {
+        await fetch("https://formsubmit.co/ajax/robinasati.author@gmail.com", {
+            method: "POST",
+            headers: { 
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+                _subject: `New Newsletter Subscriber: ${email} (robinasati.com)`,
+                subscriber_email: email,
+                _captcha: "false"
+            })
+        });
+    } catch (_) {}
     document.getElementById('newsletterForm').style.display = 'none';
     document.getElementById('newsletterSuccess').style.display = 'block';
 }
 
-function handleContact(e) {
+async function handleContact(e) {
     e.preventDefault();
-    e.target.reset();
-    document.getElementById('contactSuccess').style.display = 'block';
+    const btn = document.getElementById('contactSubmitBtn');
+    const statusDiv = document.getElementById('contactStatus');
+    const name = document.getElementById('contactName').value.trim();
+    const email = document.getElementById('contactEmail').value.trim();
+    const message = document.getElementById('contactMessage').value.trim();
+
+    btn.disabled = true;
+    const originalText = btn.innerText;
+    btn.innerText = 'Sending to robinasati.author@gmail.com...';
+    statusDiv.style.display = 'none';
+
+    try {
+        const response = await fetch("https://formsubmit.co/ajax/robinasati.author@gmail.com", {
+            method: "POST",
+            headers: { 
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+                name: name,
+                email: email,
+                message: message,
+                _subject: `New direct message from ${name} (robinasati.com)`,
+                _template: "table",
+                _captcha: "false"
+            })
+        });
+
+        const result = await response.json();
+
+        if (response.ok && (result.success === "true" || result.success === true || result.message)) {
+            e.target.reset();
+            statusDiv.style.display = 'block';
+            statusDiv.style.background = 'rgba(16, 185, 129, 0.12)';
+            statusDiv.style.border = '1px solid rgba(16, 185, 129, 0.35)';
+            statusDiv.style.color = '#10b981';
+            statusDiv.innerHTML = '✓ <strong>Message sent successfully!</strong> Your message was forwarded to <em>robinasati.author@gmail.com</em>. Robin will get back to you shortly.';
+        } else {
+            throw new Error(result.message || 'Submission failed');
+        }
+    } catch (err) {
+        // Fallback: mailto link ensuring message reaches Robin even if blocked or offline
+        statusDiv.style.display = 'block';
+        statusDiv.style.background = 'rgba(239, 68, 68, 0.1)';
+        statusDiv.style.border = '1px solid rgba(239, 68, 68, 0.3)';
+        statusDiv.style.color = '#ef4444';
+        const mailtoUrl = `mailto:robinasati.author@gmail.com?subject=${encodeURIComponent('Direct message from ' + name + ' (robinasati.com)')}&body=${encodeURIComponent('Hi Robin,\n\n' + message + '\n\nFrom: ' + name + '\nEmail: ' + email)}`;
+        statusDiv.innerHTML = `Could not send automatically. <a href="${mailtoUrl}" style="color:var(--accent); text-decoration:underline; font-weight:700;">Click here to send directly via Gmail/Email app</a>.`;
+    } finally {
+        btn.disabled = false;
+        btn.innerText = originalText;
+    }
 }
 </script>
 </body>
