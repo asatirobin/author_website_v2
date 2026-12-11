@@ -699,6 +699,56 @@ footer {
     line-height: 1;
 }
 
+.order-spinner {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto;
+    border-radius: 50%;
+    border: 3.5px solid var(--border);
+    border-top-color: var(--accent);
+    border-right-color: var(--accent);
+    animation: orderSpin 0.85s linear infinite;
+}
+
+.order-progress-track {
+    width: 100%;
+    max-width: 280px;
+    height: 6px;
+    margin: 0 auto;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+    position: relative;
+}
+
+.order-progress-bar {
+    width: 45%;
+    height: 100%;
+    background: var(--accent);
+    border-radius: 999px;
+    position: absolute;
+    left: -45%;
+    animation: orderProgress 1.3s ease-in-out infinite;
+}
+
+@keyframes orderSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes orderProgress {
+    0% {
+        left: -45%;
+    }
+    50% {
+        left: 35%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
 @media(max-width:768px){
     .about-grid {
         grid-template-columns: 1fr;
@@ -1081,6 +1131,15 @@ Thank you for subscribing! Look out for your first letter soon.
   <div id="orderStatusMessage" style="display:none; margin-top:14px; padding:12px 14px; border-radius:8px; font-size:0.88rem; text-align:center; line-height:1.5;"></div>
 </form>
 
+<div id="orderProcessingState" style="display:none; padding:36px 20px; text-align:center;">
+  <div class="order-spinner"></div>
+  <h4 style="font-family:'Source Serif 4', Georgia, serif; font-size:1.25rem; color:var(--text); margin:18px 0 8px 0;">Processing Your Order</h4>
+  <p style="font-size:0.92rem; color:var(--muted); margin:0 0 18px 0; line-height:1.5;">Generating your purchase PDF and sending your order details...</p>
+  <div class="order-progress-track">
+    <div class="order-progress-bar"></div>
+  </div>
+</div>
+
 <div id="orderSuccessMessage" style="display:none; margin-top:15px; padding:22px; border-radius:12px; background:rgba(16, 185, 129, 0.12); border:1px solid rgba(16, 185, 129, 0.35); text-align:center;">
   <div style="font-size:2rem; margin-bottom:10px;">✨</div>
   <p style="color:var(--text); font-size:1rem; font-weight:600; line-height:1.6; margin:0 0 16px 0;">
@@ -1431,9 +1490,11 @@ function buildFallbackPdfBlob(payload) {
 
 function openSignedOrderModal() {
     const form = document.getElementById('signedOrderForm');
+    const processingBox = document.getElementById('orderProcessingState');
     const successBox = document.getElementById('orderSuccessMessage');
     const statusMsg = document.getElementById('orderStatusMessage');
     if (form) form.style.display = 'block';
+    if (processingBox) processingBox.style.display = 'none';
     if (successBox) successBox.style.display = 'none';
     if (statusMsg) statusMsg.style.display = 'none';
     updateOrderPaymentPreview();
@@ -1474,6 +1535,7 @@ async function handleSignedOrder(e) {
     e.preventDefault();
     const btn = document.getElementById('orderSubmitBtn');
     const form = document.getElementById('signedOrderForm');
+    const processingBox = document.getElementById('orderProcessingState');
     const successBox = document.getElementById('orderSuccessMessage');
     const statusMsg = document.getElementById('orderStatusMessage');
 
@@ -1501,6 +1563,11 @@ async function handleSignedOrder(e) {
     }
 
     btn.disabled = true;
+    if (form) form.style.display = 'none';
+    if (processingBox) processingBox.style.display = 'block';
+
+    // Allow browser to paint the processing animation before generating PDF & dispatching
+    await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 120)));
 
     const subtotal = quantity * BOOK_MRP_RS;
     const discount = Math.round(subtotal * COUPON_DISCOUNT_RATE * 100) / 100;
@@ -1623,8 +1690,9 @@ async function handleSignedOrder(e) {
     }
 
     form.reset();
-    form.style.display = 'none';
-    successBox.style.display = 'block';
+    if (processingBox) processingBox.style.display = 'none';
+    if (form) form.style.display = 'none';
+    if (successBox) successBox.style.display = 'block';
     btn.disabled = false;
 }
 
