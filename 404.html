@@ -971,6 +971,7 @@ writing and things worth thinking about.
 <input type="email" id="newsletterEmail" placeholder="Enter your email address" required>
 <button type="submit" class="btn btn-primary" style="margin: 0;">Subscribe</button>
 </form>
+<div id="newsletterStatus" style="display:none; margin-top:16px; padding:10px 14px; border-radius:8px; font-size:0.9rem; line-height:1.5;"></div>
 <div id="newsletterSuccess" style="display:none; margin-top:20px; color:#10b981; font-weight:600;">
 Thank you for subscribing! Look out for your first letter soon.
 </div>
@@ -1067,7 +1068,7 @@ Thank you for subscribing! Look out for your first letter soon.
   Fill in your details below to order an author-signed paperback copy directly from Robin Asati.
 </p>
 
-<form id="signedOrderForm" onsubmit="handleSignedOrder(event)">
+<form id="signedOrderForm" enctype="multipart/form-data" onsubmit="handleSignedOrder(event)">
   <label for="orderFullName" style="display:block; font-size:0.8rem; font-weight:600; color:var(--muted); text-transform:uppercase; margin-bottom:6px;">Name *</label>
   <input type="text" id="orderFullName" name="name" placeholder="Jane Doe" required oninput="updateOrderPaymentPreview()" style="box-sizing:border-box; width:100%; padding:11px 14px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--text); margin-bottom:14px; font-size:0.95rem;">
 
@@ -1387,11 +1388,47 @@ function openBookModal(type) {
     document.getElementById('bookModal').classList.add('active');
 }
 
+const GOOGLE_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyFQ24dNhC1518eVg93OsNpLBZQuwqvIr9NDikveEEbOwrUKol4xFyFZTHCdOMbnQVwfg/exec';
 const BOOK_MRP_RS = 249;
 const COUPON_CODE = 'Poetry';
 const COUPON_DISCOUNT_RATE = 0.10;
 let lastGeneratedOrderPdfBlob = null;
 let lastGeneratedOrderPdfName = 'Purchase_Order.pdf';
+
+function blobToBase64(blob) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+            const dataUrl = typeof reader.result === 'string' ? reader.result : '';
+            const base64 = dataUrl.includes(',') ? dataUrl.split(',')[1] : dataUrl;
+            resolve(base64);
+        };
+        reader.onerror = () => reject(new Error('Failed to read PDF data'));
+        reader.readAsDataURL(blob);
+    });
+}
+
+async function postToAppsScript(payload) {
+    if (!GOOGLE_APPS_SCRIPT_URL || !GOOGLE_APPS_SCRIPT_URL.trim()) {
+        return { skipped: true, success: false };
+    }
+    const response = await fetch(GOOGLE_APPS_SCRIPT_URL.trim(), {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'text/plain;charset=utf-8'
+        },
+        body: JSON.stringify(payload)
+    });
+    const result = await response.json().catch(() => null);
+    if (response.ok && result && result.success === true) {
+        return { skipped: false, success: true, result };
+    }
+    return {
+        skipped: false,
+        success: false,
+        message: (result && result.message) || `Apps Script returned status ${response.status}`
+    };
+}
 
 function formatRsDisplay(val) {
     return '₹' + (val % 1 === 0 ? val.toFixed(0) : val.toFixed(2));
@@ -1620,8 +1657,9 @@ async function handleSignedOrder(e) {
     const formData = new FormData();
     formData.append('_subject', `New Order {${book}}`);
     formData.append('Order Reference', orderId);
-    formData.append('Name', fullName);
-    formData.append('Email ID', email);
+    formData.append('name', fullName);
+    formData.append('email', email);
+    formData.append('_replyto', email);
     formData.append('Phone Number', phone);
     formData.append('Address', address);
     formData.append('Book Selected', `${book} (Author Signed Paperback)`);
@@ -1636,23 +1674,72 @@ async function handleSignedOrder(e) {
     formData.append('attachment', pdfBlob, pdfFileName);
 
     let sent = false;
-    try {
-        const response = await fetch("https://formsubmit.co/ajax/robinasati.author@gmail.com", {
-            method: "POST",
-            headers: {
-                'Accept': 'application/json'
-            },
-            body: formData
-        });
-        if (response.ok) {
-            sent = true;
+    let failureReason = '';
+    let serverRejectedExplicitly = false;
+
+    const isFormSubmitOk = (res, data) => Boolean(res && res.ok && data && (data.success === true || data.success === 'true'));
+
+    if (GOOGLE_APPS_SCRIPT_URL && GOOGLE_APPS_SCRIPT_URL.trim()) {
+        try {
+            const pdfBase64 = await blobToBase64(pdfBlob);
+            const appsScriptRes = await postToAppsScript({
+                type: 'order',
+                orderId,
+                orderDate,
+                fullName,
+                email,
+                phone,
+                address,
+                book,
+                quantity,
+                mrp: BOOK_MRP_RS,
+                subtotal,
+                couponCode: COUPON_CODE,
+                discount,
+                total,
+                paymentMode,
+                pdfFileName,
+                pdfBase64
+            });
+            if (appsScriptRes.success) {
+                sent = true;
+            } else if (appsScriptRes.message) {
+                failureReason = appsScriptRes.message;
+            }
+        } catch (err) {
+            console.warn('Google Apps Script dispatch issue:', err);
+            failureReason = err && err.message ? err.message : 'Google Apps Script request failed';
         }
-    } catch (err) {
-        console.warn('Order PDF dispatch issue:', err);
     }
 
-    // Fallback to JSON dispatch if multipart attachment was blocked
     if (!sent) {
+        try {
+            const response = await fetch("https://formsubmit.co/ajax/robinasati.author@gmail.com", {
+                method: "POST",
+                headers: {
+                    'Accept': 'application/json'
+                },
+                body: formData
+            });
+            const result = await response.json().catch(() => null);
+            if (isFormSubmitOk(response, result)) {
+                sent = true;
+            } else {
+                if (result && result.message) {
+                    failureReason = result.message;
+                    serverRejectedExplicitly = true;
+                } else {
+                    failureReason = `Server returned status ${response.status}`;
+                }
+            }
+        } catch (err) {
+            console.warn('Order PDF dispatch issue:', err);
+            failureReason = err && err.message ? err.message : 'Network error';
+        }
+    }
+
+    // Fallback to JSON dispatch only if multipart request failed due to transport/server issue (not explicit rejection like activation needed)
+    if (!sent && !serverRejectedExplicitly) {
         try {
             const fallbackRes = await fetch("https://formsubmit.co/ajax/robinasati.author@gmail.com", {
                 method: "POST",
@@ -1663,8 +1750,9 @@ async function handleSignedOrder(e) {
                 body: JSON.stringify({
                     _subject: `New Order {${book}}`,
                     "Order Reference": orderId,
-                    "Name": fullName,
-                    "Email ID": email,
+                    name: fullName,
+                    email: email,
+                    _replyto: email,
                     "Phone Number": phone,
                     "Address": address,
                     "Book Selected": `${book} (Author Signed Paperback)`,
@@ -1679,21 +1767,75 @@ async function handleSignedOrder(e) {
                     _captcha: "false"
                 })
             });
-            if (fallbackRes.ok) sent = true;
+            const fallbackResult = await fallbackRes.json().catch(() => null);
+            if (isFormSubmitOk(fallbackRes, fallbackResult)) {
+                sent = true;
+            } else if (fallbackResult && fallbackResult.message) {
+                failureReason = fallbackResult.message;
+            }
         } catch (err2) {
             console.warn('Fallback order dispatch issue:', err2);
         }
     }
 
+    if (processingBox) processingBox.style.display = 'none';
+    btn.disabled = false;
+
     if (sent) {
         recordSubmission(orderKey);
-    }
+        form.reset();
+        if (form) form.style.display = 'none';
+        if (successBox) successBox.style.display = 'block';
+    } else {
+        if (form) form.style.display = 'block';
+        if (successBox) successBox.style.display = 'none';
+        if (statusMsg) {
+            const emailBody = [
+                `Order Reference: ${orderId}`,
+                `Name: ${fullName}`,
+                `Email: ${email}`,
+                `Phone: ${phone}`,
+                `Address: ${address}`,
+                `Book: ${book} (Author Signed Paperback)`,
+                `Quantity: ${quantity}`,
+                `Total Payable (after 10% Poetry discount): ${formatRsText(total)}`,
+                `Payment Mode: ${paymentMode}`
+            ].join('\n');
+            const mailtoUrl = `mailto:robinasati.author@gmail.com?subject=${encodeURIComponent(`New Order {${book}}`)}&body=${encodeURIComponent(emailBody)}`;
+            const escHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+            const isActivationMsg = /activation|activate/i.test(failureReason);
+            const reasonHint = isActivationMsg
+                ? 'The form endpoint needs one-time activation: please open the <strong>"Activate Form"</strong> email sent by FormSubmit to <strong>robinasati.author@gmail.com</strong> (check Spam/Updates) and click the activation link.'
+                : (failureReason ? `Reason: ${escHtml(failureReason)}` : 'Could not reach the email delivery service.');
 
-    form.reset();
-    if (processingBox) processingBox.style.display = 'none';
-    if (form) form.style.display = 'none';
-    if (successBox) successBox.style.display = 'block';
-    btn.disabled = false;
+            statusMsg.style.display = 'block';
+            statusMsg.style.background = 'rgba(239, 68, 68, 0.1)';
+            statusMsg.style.border = '1px solid rgba(239, 68, 68, 0.35)';
+            statusMsg.style.color = '#ef4444';
+            statusMsg.innerHTML = `
+                <div style="font-weight:700; margin-bottom:6px;">Unable to deliver order automatically</div>
+                <div style="font-size:0.84rem; color:var(--text); margin-bottom:10px;">${reasonHint}</div>
+                <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+                  <button type="button" id="fallbackDownloadPdfBtn" class="btn-small" style="background:var(--card); border:1px solid var(--border); cursor:pointer;">📄 Download Purchase PDF</button>
+                  <a href="${mailtoUrl}" class="btn-small" style="background:var(--accent); color:#fff; border-color:var(--accent); text-decoration:none; font-weight:600;">✉️ Send Order via Email App</a>
+                </div>
+            `;
+            const fbDownloadBtn = document.getElementById('fallbackDownloadPdfBtn');
+            if (fbDownloadBtn) {
+                fbDownloadBtn.onclick = () => {
+                    if (!lastGeneratedOrderPdfBlob) return;
+                    const url = URL.createObjectURL(lastGeneratedOrderPdfBlob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = lastGeneratedOrderPdfName;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    setTimeout(() => URL.revokeObjectURL(url), 1000);
+                };
+            }
+        }
+    }
 }
 
 function closeModal(id) {
@@ -1711,6 +1853,9 @@ async function handleNewsletter(e) {
     const emailInput = document.getElementById('newsletterEmail');
     const email = emailInput.value.trim().toLowerCase();
     const btn = e.target.querySelector('button');
+    const statusDiv = document.getElementById('newsletterStatus');
+
+    if (statusDiv) statusDiv.style.display = 'none';
 
     if (isSubmissionDuplicate('newsletter_' + email)) {
         document.getElementById('newsletterForm').style.display = 'none';
@@ -1720,23 +1865,53 @@ async function handleNewsletter(e) {
 
     if (btn) btn.disabled = true;
     try {
-        await fetch("https://formsubmit.co/ajax/robinasati.author@gmail.com", {
-            method: "POST",
-            headers: { 
-                'Content-Type': 'application/json',
-                'Accept': 'application/json'
-            },
-            body: JSON.stringify({
-                _subject: `New Newsletter Subscriber: ${email} (robinasati.com)`,
-                subscriber_email: email,
-                _captcha: "false"
-            })
-        });
-        recordSubmission('newsletter_' + email);
-    } catch (_) {}
-    if (btn) btn.disabled = false;
-    document.getElementById('newsletterForm').style.display = 'none';
-    document.getElementById('newsletterSuccess').style.display = 'block';
+        let subscribed = false;
+        if (GOOGLE_APPS_SCRIPT_URL && GOOGLE_APPS_SCRIPT_URL.trim()) {
+            const appsScriptRes = await postToAppsScript({
+                type: 'newsletter',
+                email: email
+            }).catch(() => ({ success: false }));
+            if (appsScriptRes.success) subscribed = true;
+        }
+
+        if (!subscribed) {
+            const response = await fetch("https://formsubmit.co/ajax/robinasati.author@gmail.com", {
+                method: "POST",
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    _subject: `New Newsletter Subscriber: ${email} (robinasati.com)`,
+                    email: email,
+                    subscriber_email: email,
+                    _captcha: "false"
+                })
+            });
+            const result = await response.json().catch(() => null);
+            if (response.ok && result && (result.success === "true" || result.success === true)) {
+                subscribed = true;
+            } else {
+                throw new Error((result && result.message) || 'Subscription could not be delivered.');
+            }
+        }
+
+        if (subscribed) {
+            recordSubmission('newsletter_' + email);
+            document.getElementById('newsletterForm').style.display = 'none';
+            document.getElementById('newsletterSuccess').style.display = 'block';
+        }
+    } catch (err) {
+        if (statusDiv) {
+            statusDiv.style.display = 'block';
+            statusDiv.style.background = 'rgba(239, 68, 68, 0.1)';
+            statusDiv.style.border = '1px solid rgba(239, 68, 68, 0.3)';
+            statusDiv.style.color = '#ef4444';
+            statusDiv.textContent = (err && err.message) ? err.message : 'Unable to subscribe automatically right now.';
+        }
+    } finally {
+        if (btn) btn.disabled = false;
+    }
 }
 
 async function handleContact(e) {
@@ -1763,25 +1938,45 @@ async function handleContact(e) {
     btn.disabled = true;
 
     try {
-        const response = await fetch("https://formsubmit.co/ajax/robinasati.author@gmail.com", {
-            method: "POST",
-            headers: { 
-                'Content-Type': 'application/json',
-                'Accept': 'application/json'
-            },
-            body: JSON.stringify({
-                name: name,
-                email: email,
-                message: message,
-                _subject: `New direct message from ${name} (robinasati.com)`,
-                _template: "table",
-                _captcha: "false"
-            })
-        });
+        let delivered = false;
+        if (GOOGLE_APPS_SCRIPT_URL && GOOGLE_APPS_SCRIPT_URL.trim()) {
+            const appsScriptRes = await postToAppsScript({
+                type: 'contact',
+                name,
+                email,
+                message
+            }).catch(() => ({ success: false }));
+            if (appsScriptRes.success) delivered = true;
+        }
 
-        const result = await response.json();
+        if (!delivered) {
+            const response = await fetch("https://formsubmit.co/ajax/robinasati.author@gmail.com", {
+                method: "POST",
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    name: name,
+                    email: email,
+                    _replyto: email,
+                    message: message,
+                    _subject: `New direct message from ${name} (robinasati.com)`,
+                    _template: "table",
+                    _captcha: "false"
+                })
+            });
 
-        if (response.ok && (result.success === "true" || result.success === true || result.message)) {
+            const result = await response.json().catch(() => null);
+
+            if (response.ok && result && (result.success === "true" || result.success === true)) {
+                delivered = true;
+            } else {
+                throw new Error((result && result.message) || 'Submission failed');
+            }
+        }
+
+        if (delivered) {
             recordSubmission('contact_' + email);
             e.target.reset();
             statusDiv.style.display = 'block';
@@ -1789,17 +1984,21 @@ async function handleContact(e) {
             statusDiv.style.border = '1px solid rgba(16, 185, 129, 0.35)';
             statusDiv.style.color = '#10b981';
             statusDiv.innerHTML = '✓ <strong>Message sent successfully!</strong> Your message was forwarded to <em>robinasati.author@gmail.com</em>. Robin will get back to you shortly.';
-        } else {
-            throw new Error(result.message || 'Submission failed');
         }
     } catch (err) {
-        // Fallback: mailto link ensuring message reaches Robin even if blocked or offline
+        // Fallback: mailto link ensuring message reaches Robin even if activation is pending or blocked
+        const escHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        const reason = err && err.message ? err.message : 'Unable to send automatically';
+        const isActivationMsg = /activation|activate/i.test(reason);
+        const hint = isActivationMsg
+            ? 'FormSubmit requires clicking the <strong>"Activate Form"</strong> email in <em>robinasati.author@gmail.com</em> (check Spam/Updates) before automatic forwarding works.'
+            : escHtml(reason);
         statusDiv.style.display = 'block';
         statusDiv.style.background = 'rgba(239, 68, 68, 0.1)';
         statusDiv.style.border = '1px solid rgba(239, 68, 68, 0.3)';
         statusDiv.style.color = '#ef4444';
         const mailtoUrl = `mailto:robinasati.author@gmail.com?subject=${encodeURIComponent('Direct message from ' + name + ' (robinasati.com)')}&body=${encodeURIComponent('Hi Robin,\n\n' + message + '\n\nFrom: ' + name + '\nEmail: ' + email)}`;
-        statusDiv.innerHTML = `Could not send automatically. <a href="${mailtoUrl}" style="color:var(--accent); text-decoration:underline; font-weight:700;">Click here to send directly via Gmail/Email app</a>.`;
+        statusDiv.innerHTML = `<div style="margin-bottom:6px;">${hint}</div><a href="${mailtoUrl}" style="color:var(--accent); text-decoration:underline; font-weight:700;">Click here to send directly via Gmail/Email app</a>.`;
     } finally {
         btn.disabled = false;
     }
