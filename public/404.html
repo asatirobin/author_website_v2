@@ -776,16 +776,9 @@ The Distance to Yesterday is a journey through memory, love, and time. In these 
 
 <div style="margin-top: 12px;">
 <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--accent); margin-bottom: 6px;">🇮🇳 India</div>
-<div class="retailer-links" style="margin-top: 0; margin-bottom: 12px;">
-<a href="https://link.amazon/B07YsDSl2" target="_blank" rel="noopener noreferrer" class="retailer-btn">🛒 Amazon Paperback</a>
-<a href="https://dl.flipkart.com/s/XTxw8RNNNN" target="_blank" rel="noopener noreferrer" class="retailer-btn">🛍️ Flipkart Paperback</a>
-<a href="https://ebooks.bookleafpub.com/product-page/the-distance-to-yesterday" target="_blank" rel="noopener noreferrer" class="retailer-btn">📱 BookLeaf eBook</a>
-</div>
-
-<div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--accent); margin-bottom: 6px;">🌍 International</div>
 <div class="retailer-links" style="margin-top: 0; margin-bottom: 20px;">
-<a href="https://www.amazon.com/dp/B0G1ZFZSVN" target="_blank" rel="noopener noreferrer" class="retailer-btn">🛒 Amazon US / Global</a>
-<a href="https://www.barnesandnoble.com/w/1148728774" target="_blank" rel="noopener noreferrer" class="retailer-btn">📚 Barnes & Noble</a>
+<a href="https://link.amazon/B07YsDSl2" target="_blank" rel="noopener noreferrer" class="retailer-btn">🛒 Amazon Paperback</a>
+<a href="https://ebooks.bookleafpub.com/product-page/the-distance-to-yesterday" target="_blank" rel="noopener noreferrer" class="retailer-btn">📱 BookLeaf eBook</a>
 </div>
 </div>
 </div>
@@ -1009,42 +1002,83 @@ Thank you for subscribing! Look out for your first letter soon.
 
 <!-- Author Signed Paperback Modal -->
 <div id="signedOrderModal" class="modal-overlay" onclick="closeModalOnOverlay(event, 'signedOrderModal')">
-<div class="modal-content" style="max-width: 520px;">
+<div class="modal-content" style="max-width: 540px;">
 <button class="modal-close" onclick="closeModal('signedOrderModal')">✕</button>
 
 <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
   <span style="font-size:1.8rem;">✍️</span>
   <div>
     <h3 style="font-family:'Source Serif 4', Georgia, serif; font-size:1.35rem; margin:0 0 2px 0; color:var(--text);">Author Signed Paperback</h3>
-    <div style="font-size:0.85rem; color:var(--accent); font-weight:600;">The Distance to Yesterday • Robin Asati</div>
+    <div style="font-size:0.85rem; color:var(--accent); font-weight:600;">Direct Order • Robin Asati</div>
   </div>
 </div>
 
 <p style="font-size:0.9rem; color:var(--muted); line-height:1.5; margin-bottom:20px;">
-  Order your copy directly from Robin Asati with a personalized author signature and note.
+  Fill in your details below to order an author-signed paperback copy directly from Robin Asati.
 </p>
 
 <form id="signedOrderForm" onsubmit="handleSignedOrder(event)">
-  <label for="orderFullName" style="display:block; font-size:0.8rem; font-weight:600; color:var(--muted); text-transform:uppercase; margin-bottom:6px;">Full Name *</label>
-  <input type="text" id="orderFullName" name="fullName" placeholder="Jane Doe" required style="box-sizing:border-box; width:100%; padding:12px 14px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--text); margin-bottom:14px; font-size:0.95rem;">
+  <label for="orderFullName" style="display:block; font-size:0.8rem; font-weight:600; color:var(--muted); text-transform:uppercase; margin-bottom:6px;">Name *</label>
+  <input type="text" id="orderFullName" name="name" placeholder="Jane Doe" required oninput="updateOrderPaymentPreview()" style="box-sizing:border-box; width:100%; padding:11px 14px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--text); margin-bottom:14px; font-size:0.95rem;">
 
   <label for="orderAddress" style="display:block; font-size:0.8rem; font-weight:600; color:var(--muted); text-transform:uppercase; margin-bottom:6px;">Address *</label>
-  <textarea id="orderAddress" name="address" rows="3" placeholder="Full Postal Address with City, State, and PIN/ZIP code" required style="box-sizing:border-box; width:100%; padding:12px 14px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--text); margin-bottom:14px; font-size:0.95rem; font-family:inherit;"></textarea>
+  <textarea id="orderAddress" name="address" rows="3" placeholder="Full Postal Address with City, State, and PIN/ZIP code" required oninput="updateOrderPaymentPreview()" style="box-sizing:border-box; width:100%; padding:11px 14px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--text); margin-bottom:14px; font-size:0.95rem; font-family:inherit;"></textarea>
 
-  <label for="orderPhone" style="display:block; font-size:0.8rem; font-weight:600; color:var(--muted); text-transform:uppercase; margin-bottom:6px;">Phone number *</label>
-  <input type="tel" id="orderPhone" name="phone" placeholder="+91 98765 43210" required style="box-sizing:border-box; width:100%; padding:12px 14px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--text); margin-bottom:14px; font-size:0.95rem;">
+  <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
+    <div>
+      <label for="orderEmail" style="display:block; font-size:0.8rem; font-weight:600; color:var(--muted); text-transform:uppercase; margin-bottom:6px;">Email ID *</label>
+      <input type="email" id="orderEmail" name="email" placeholder="jane@example.com" required oninput="updateOrderPaymentPreview()" style="box-sizing:border-box; width:100%; padding:11px 14px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--text); margin-bottom:14px; font-size:0.95rem;">
+    </div>
+    <div>
+      <label for="orderPhone" style="display:block; font-size:0.8rem; font-weight:600; color:var(--muted); text-transform:uppercase; margin-bottom:6px;">Phone number *</label>
+      <input type="tel" id="orderPhone" name="phone" placeholder="+91 98765 43210" required oninput="updateOrderPaymentPreview()" style="box-sizing:border-box; width:100%; padding:11px 14px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--text); margin-bottom:14px; font-size:0.95rem;">
+    </div>
+  </div>
 
-  <label for="orderCopies" style="display:block; font-size:0.8rem; font-weight:600; color:var(--muted); text-transform:uppercase; margin-bottom:6px;">Number of Copies *</label>
-  <select id="orderCopies" name="copies" required style="box-sizing:border-box; width:100%; padding:12px 14px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--text); margin-bottom:20px; font-size:0.95rem; cursor:pointer;">
-    <option value="1 copy" selected>1 copy</option>
-    <option value="2 copies">2 copies</option>
-    <option value="3 copies">3 copies</option>
-    <option value="4 copies">4 copies</option>
-    <option value="5 copies">5 copies</option>
-    <option value="6+ copies (Bulk)">6+ copies (Bulk)</option>
-  </select>
+  <div style="display:grid; grid-template-columns: 2fr 1fr; gap: 12px; margin-bottom: 18px;">
+    <div>
+      <label for="orderBook" style="display:block; font-size:0.8rem; font-weight:600; color:var(--muted); text-transform:uppercase; margin-bottom:6px;">Select books to purchase *</label>
+      <select id="orderBook" name="book" required onchange="updateOrderPaymentPreview()" style="box-sizing:border-box; width:100%; padding:11px 14px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--text); font-size:0.95rem; cursor:pointer;">
+        <option value="The Distance to Yesterday" selected>The Distance to Yesterday</option>
+      </select>
+    </div>
+    <div>
+      <label for="orderQuantity" style="display:block; font-size:0.8rem; font-weight:600; color:var(--muted); text-transform:uppercase; margin-bottom:6px;">Quantity *</label>
+      <input type="number" id="orderQuantity" name="quantity" min="1" max="100" step="1" value="1" required oninput="updateOrderPaymentPreview()" onchange="updateOrderPaymentPreview()" style="box-sizing:border-box; width:100%; padding:11px 14px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--text); font-size:0.95rem;">
+    </div>
+  </div>
 
-  <button type="submit" id="orderSubmitBtn" class="btn btn-primary" style="box-sizing:border-box; width:100%; margin:0; padding:14px; font-size:1rem; font-weight:600; background:var(--accent); color:#ffffff; border-radius:8px; cursor:pointer;">Place Order</button>
+  <div id="orderPaymentPending" style="padding:14px 16px; border-radius:10px; border:1px dashed var(--border); background:var(--bg); color:var(--muted); font-size:0.88rem; text-align:center; line-height:1.5;">
+    Fill in all required details above to view payment options and complete your purchase.
+  </div>
+
+  <div id="orderPaymentSection" style="display:none; padding:18px; border-radius:12px; border:1px solid rgba(184, 134, 78, 0.4); background:rgba(184, 134, 78, 0.06); margin-top:4px;">
+    <div style="font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.6px; color:var(--accent); margin-bottom:12px;">Payment Summary</div>
+
+    <div style="display:flex; justify-content:space-between; font-size:0.92rem; color:var(--text); margin-bottom:6px;">
+      <span id="summaryBookLine">The Distance to Yesterday × 1 (MRP ₹249)</span>
+      <span id="summarySubtotal">₹249</span>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; font-size:0.92rem; color:#10b981; font-weight:600; margin-bottom:10px;">
+      <span>Coupon Code: <strong style="background:rgba(16,185,129,0.14); padding:2px 7px; border-radius:5px; letter-spacing:0.4px;">Poetry</strong> (10% Discount)</span>
+      <span id="summaryDiscount">- ₹24.90</span>
+    </div>
+
+    <div style="border-top:1px solid var(--border); padding-top:10px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center;">
+      <span style="font-weight:700; font-size:1rem; color:var(--text);">Total Amount Payable</span>
+      <span id="summaryTotal" style="font-weight:700; font-size:1.25rem; color:var(--accent);">₹224.10</span>
+    </div>
+
+    <div style="padding:10px 12px; border-radius:8px; background:var(--card); border:1px solid var(--border); font-size:0.85rem; color:var(--text); margin-bottom:16px; display:flex; align-items:center; gap:8px;">
+      <span>💵</span>
+      <span><strong>Payment Option:</strong> This order is <strong>Cash on Delivery only</strong>.</span>
+    </div>
+
+    <button type="submit" id="orderSubmitBtn" class="btn btn-primary" style="box-sizing:border-box; width:100%; margin:0; padding:14px; font-size:1rem; font-weight:600; background:var(--accent); color:#ffffff; border-radius:8px; cursor:pointer;">Complete Purchase</button>
+  </div>
+
+  <div id="orderStatusMessage" style="display:none; margin-top:14px; padding:12px 14px; border-radius:8px; font-size:0.88rem; text-align:center; line-height:1.5;"></div>
 </form>
 
 <div id="orderSuccessMessage" style="display:none; margin-top:15px; padding:22px; border-radius:12px; background:rgba(16, 185, 129, 0.12); border:1px solid rgba(16, 185, 129, 0.35); text-align:center;">
@@ -1052,7 +1086,10 @@ Thank you for subscribing! Look out for your first letter soon.
   <p style="color:var(--text); font-size:1rem; font-weight:600; line-height:1.6; margin:0 0 16px 0;">
     You have placed your order directly with the Author. The team will reach out to you for payment and order confirmation
   </p>
-  <button type="button" class="btn-small" style="background:var(--bg); border:1px solid var(--border); margin:auto; cursor:pointer;" onclick="closeModal('signedOrderModal')">Done</button>
+  <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+    <button type="button" id="downloadOrderPdfBtn" class="btn-small" style="background:var(--card); border:1px solid var(--border); cursor:pointer;">📄 Download Purchase PDF</button>
+    <button type="button" class="btn-small" style="background:var(--bg); border:1px solid var(--border); cursor:pointer;" onclick="closeModal('signedOrderModal')">Done</button>
+  </div>
 </div>
 
 </div>
@@ -1282,27 +1319,124 @@ function openBookModal(type) {
 
         <div style="margin-top:20px;">
           <div style="font-size:0.8rem; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; color:var(--accent); margin-bottom:8px;">🇮🇳 Buy in India</div>
-          <div class="retailer-links" style="margin-top:0; margin-bottom:15px;">
-            <a href="https://link.amazon/B07YsDSl2" target="_blank" rel="noopener noreferrer" class="retailer-btn" style="padding:8px 14px; font-size:0.85rem;">🛒 Amazon Paperback</a>
-            <a href="https://dl.flipkart.com/s/XTxw8RNNNN" target="_blank" rel="noopener noreferrer" class="retailer-btn" style="padding:8px 14px; font-size:0.85rem;">🛍️ Flipkart Paperback</a>
-            <a href="https://ebooks.bookleafpub.com/product-page/the-distance-to-yesterday" target="_blank" rel="noopener noreferrer" class="retailer-btn" style="padding:8px 14px; font-size:0.85rem;">📱 BookLeaf eBook</a>
-          </div>
-
-          <div style="font-size:0.8rem; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; color:var(--accent); margin-bottom:8px;">🌍 Buy Internationally</div>
           <div class="retailer-links" style="margin-top:0;">
-            <a href="https://www.amazon.com/dp/B0G1ZFZSVN" target="_blank" rel="noopener noreferrer" class="retailer-btn" style="padding:8px 14px; font-size:0.85rem;">🛒 Amazon (Global)</a>
-            <a href="https://www.barnesandnoble.com/w/1148728774" target="_blank" rel="noopener noreferrer" class="retailer-btn" style="padding:8px 14px; font-size:0.85rem;">📚 Barnes & Noble</a>
+            <a href="https://link.amazon/B07YsDSl2" target="_blank" rel="noopener noreferrer" class="retailer-btn" style="padding:8px 14px; font-size:0.85rem;">🛒 Amazon Paperback</a>
+            <a href="https://ebooks.bookleafpub.com/product-page/the-distance-to-yesterday" target="_blank" rel="noopener noreferrer" class="retailer-btn" style="padding:8px 14px; font-size:0.85rem;">📱 BookLeaf eBook</a>
           </div>
         </div>
     `;
     document.getElementById('bookModal').classList.add('active');
 }
 
+const BOOK_MRP_RS = 249;
+const COUPON_CODE = 'Poetry';
+const COUPON_DISCOUNT_RATE = 0.10;
+let lastGeneratedOrderPdfBlob = null;
+let lastGeneratedOrderPdfName = 'Purchase_Order.pdf';
+
+function formatRsDisplay(val) {
+    return '₹' + (val % 1 === 0 ? val.toFixed(0) : val.toFixed(2));
+}
+
+function formatRsText(val) {
+    return 'Rs. ' + (val % 1 === 0 ? val.toFixed(0) : val.toFixed(2));
+}
+
+function updateOrderPaymentPreview() {
+    const nameEl = document.getElementById('orderFullName');
+    const addressEl = document.getElementById('orderAddress');
+    const emailEl = document.getElementById('orderEmail');
+    const phoneEl = document.getElementById('orderPhone');
+    const bookEl = document.getElementById('orderBook');
+    const qtyEl = document.getElementById('orderQuantity');
+
+    const pendingBox = document.getElementById('orderPaymentPending');
+    const paymentSection = document.getElementById('orderPaymentSection');
+    const statusMsg = document.getElementById('orderStatusMessage');
+
+    if (statusMsg) statusMsg.style.display = 'none';
+
+    const qty = parseInt(qtyEl.value, 10);
+    const allFilled =
+        nameEl.value.trim().length > 0 &&
+        addressEl.value.trim().length > 0 &&
+        emailEl.value.trim().length > 0 &&
+        emailEl.checkValidity() &&
+        phoneEl.value.trim().length > 0 &&
+        bookEl.value.trim().length > 0 &&
+        Number.isInteger(qty) &&
+        qty >= 1;
+
+    if (!allFilled) {
+        if (pendingBox) pendingBox.style.display = 'block';
+        if (paymentSection) paymentSection.style.display = 'none';
+        return;
+    }
+
+    const subtotal = qty * BOOK_MRP_RS;
+    const discount = Math.round(subtotal * COUPON_DISCOUNT_RATE * 100) / 100;
+    const total = Math.round((subtotal - discount) * 100) / 100;
+
+    document.getElementById('summaryBookLine').innerText = `${bookEl.value} × ${qty} (MRP ₹${BOOK_MRP_RS})`;
+    document.getElementById('summarySubtotal').innerText = formatRsDisplay(subtotal);
+    document.getElementById('summaryDiscount').innerText = `- ${formatRsDisplay(discount)}`;
+    document.getElementById('summaryTotal').innerText = formatRsDisplay(total);
+
+    if (pendingBox) pendingBox.style.display = 'none';
+    if (paymentSection) paymentSection.style.display = 'block';
+}
+
+function buildFallbackPdfBlob(payload) {
+    const lines = [
+        'ROBIN ASATI - PURCHASE ORDER FORM',
+        `Order Ref: ${payload.orderId} | Date: ${payload.orderDate}`,
+        '--------------------------------------------------',
+        `Name: ${payload.fullName}`,
+        `Email ID: ${payload.email}`,
+        `Phone Number: ${payload.phone}`,
+        `Address: ${payload.address.replace(/\r?\n/g, ', ')}`,
+        '--------------------------------------------------',
+        `Book: ${payload.book} (Author Signed Paperback)`,
+        `Quantity: ${payload.quantity}`,
+        `MRP per Copy: ${formatRsText(payload.mrp)}`,
+        `Subtotal: ${formatRsText(payload.subtotal)}`,
+        `Coupon Applied (${payload.couponCode} - 10% Off): - ${formatRsText(payload.discount)}`,
+        `Total Amount Payable: ${formatRsText(payload.total)}`,
+        `Payment Mode: ${payload.paymentMode}`
+    ];
+    const esc = (s) => s.replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
+    let stream = 'BT\n/F1 11 Tf\n50 780 Td\n16 TL\n';
+    lines.forEach((line, idx) => {
+        stream += (idx === 0 ? '' : 'T* ') + `(${esc(line)}) Tj\n`;
+    });
+    stream += 'ET';
+    const objs = [
+        '1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n',
+        '2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n',
+        '3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj\n',
+        `4 0 obj << /Length ${stream.length} >> stream\n${stream}\nendstream endobj\n`,
+        '5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj\n'
+    ];
+    let pdf = '%PDF-1.4\n';
+    const offsets = [0];
+    objs.forEach((o) => { offsets.push(pdf.length); pdf += o; });
+    const xrefPos = pdf.length;
+    pdf += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n`;
+    for (let i = 1; i <= objs.length; i++) {
+        pdf += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+    }
+    pdf += `trailer << /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`;
+    return new Blob([pdf], { type: 'application/pdf' });
+}
+
 function openSignedOrderModal() {
     const form = document.getElementById('signedOrderForm');
     const successBox = document.getElementById('orderSuccessMessage');
+    const statusMsg = document.getElementById('orderStatusMessage');
     if (form) form.style.display = 'block';
     if (successBox) successBox.style.display = 'none';
+    if (statusMsg) statusMsg.style.display = 'none';
+    updateOrderPaymentPreview();
     document.getElementById('signedOrderModal').classList.add('active');
 }
 
@@ -1341,52 +1475,151 @@ async function handleSignedOrder(e) {
     const btn = document.getElementById('orderSubmitBtn');
     const form = document.getElementById('signedOrderForm');
     const successBox = document.getElementById('orderSuccessMessage');
+    const statusMsg = document.getElementById('orderStatusMessage');
 
     const fullName = document.getElementById('orderFullName').value.trim();
     const address = document.getElementById('orderAddress').value.trim();
+    const email = document.getElementById('orderEmail').value.trim().toLowerCase();
     const phone = document.getElementById('orderPhone').value.trim();
-    const copies = document.getElementById('orderCopies').value;
-    const orderId = (phone || fullName).toLowerCase().replace(/[^a-z0-9]/g, '');
+    const book = document.getElementById('orderBook').value;
+    const quantity = Math.max(1, parseInt(document.getElementById('orderQuantity').value, 10) || 1);
 
-    // Prevent duplicate submission from the same ID for 30 minutes
-    if (isSubmissionDuplicate('order_' + orderId)) {
-        form.style.display = 'none';
-        successBox.style.display = 'block';
-        successBox.innerHTML = `
-          <div style="font-size:2rem; margin-bottom:10px;">✨</div>
-          <p style="color:var(--text); font-size:1rem; font-weight:600; line-height:1.6; margin:0 0 16px 0;">
-            You have placed your order directly with the Author. The team will reach out to you for payment and order confirmation
-          </p>
-          <button type="button" class="btn-small" style="background:var(--bg); border:1px solid var(--border); margin:auto; cursor:pointer;" onclick="closeModal('signedOrderModal')">Done</button>
-        `;
+    const orderKey = 'order_' + email;
+    if (statusMsg) statusMsg.style.display = 'none';
+
+    // Prevent duplicate submission from the same Email ID for 30 minutes
+    if (isSubmissionDuplicate(orderKey)) {
+        const remaining = getRemainingMinutes(orderKey);
+        if (statusMsg) {
+            statusMsg.style.display = 'block';
+            statusMsg.style.background = 'rgba(234, 179, 8, 0.12)';
+            statusMsg.style.border = '1px solid rgba(234, 179, 8, 0.35)';
+            statusMsg.style.color = '#eab308';
+            statusMsg.innerHTML = `An order from this Email ID (${email}) has already been placed. Duplicate submissions are disabled for 30 minutes (please wait ${remaining} more minute${remaining === 1 ? '' : 's'}).`;
+        }
         return;
     }
 
     btn.disabled = true;
 
-    const orderData = {
-        _subject: "New Order {The Distance to Yesterday}",
-        "Book Title": "The Distance to Yesterday (Author Signed Paperback)",
-        "Full Name": fullName,
-        "Address": address,
-        "Phone number": phone,
-        "Number of Copies": copies,
-        _template: "table",
-        _captcha: "false"
+    const subtotal = quantity * BOOK_MRP_RS;
+    const discount = Math.round(subtotal * COUPON_DISCOUNT_RATE * 100) / 100;
+    const total = Math.round((subtotal - discount) * 100) / 100;
+    const now = new Date();
+    const orderId = `ORD-${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}-${Math.floor(1000 + Math.random() * 9000)}`;
+    const orderDate = now.toLocaleDateString('en-IN', { year: 'numeric', month: 'short', day: 'numeric' });
+    const paymentMode = 'Cash on Delivery only';
+
+    const pdfPayload = {
+        orderId,
+        orderDate,
+        fullName,
+        address,
+        email,
+        phone,
+        book,
+        quantity,
+        mrp: BOOK_MRP_RS,
+        subtotal,
+        couponCode: COUPON_CODE,
+        discount,
+        total,
+        paymentMode
     };
 
+    const pdfBlob = typeof window.generateOrderPdfBlob === 'function'
+        ? window.generateOrderPdfBlob(pdfPayload)
+        : buildFallbackPdfBlob(pdfPayload);
+
+    const pdfFileName = `Purchase_Order_${orderId}.pdf`;
+    lastGeneratedOrderPdfBlob = pdfBlob;
+    lastGeneratedOrderPdfName = pdfFileName;
+
+    const downloadBtn = document.getElementById('downloadOrderPdfBtn');
+    if (downloadBtn) {
+        downloadBtn.onclick = () => {
+            if (!lastGeneratedOrderPdfBlob) return;
+            const url = URL.createObjectURL(lastGeneratedOrderPdfBlob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = lastGeneratedOrderPdfName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        };
+    }
+
+    const formData = new FormData();
+    formData.append('_subject', `New Order {${book}}`);
+    formData.append('Order Reference', orderId);
+    formData.append('Name', fullName);
+    formData.append('Email ID', email);
+    formData.append('Phone Number', phone);
+    formData.append('Address', address);
+    formData.append('Book Selected', `${book} (Author Signed Paperback)`);
+    formData.append('Quantity', String(quantity));
+    formData.append('MRP per Copy', formatRsText(BOOK_MRP_RS));
+    formData.append('Subtotal', formatRsText(subtotal));
+    formData.append('Coupon Code Applied', `${COUPON_CODE} (10% Discount)`);
+    formData.append('Discount', `- ${formatRsText(discount)}`);
+    formData.append('Total Amount Payable', formatRsText(total));
+    formData.append('Payment Mode', paymentMode);
+    formData.append('_captcha', 'false');
+    formData.append('attachment', pdfBlob, pdfFileName);
+
+    let sent = false;
     try {
-        await fetch("https://formsubmit.co/ajax/robinasati.author@gmail.com", {
+        const response = await fetch("https://formsubmit.co/ajax/robinasati.author@gmail.com", {
             method: "POST",
             headers: {
-                'Content-Type': 'application/json',
                 'Accept': 'application/json'
             },
-            body: JSON.stringify(orderData)
+            body: formData
         });
-        recordSubmission('order_' + orderId);
+        if (response.ok) {
+            sent = true;
+        }
     } catch (err) {
-        console.warn('Order dispatch issue:', err);
+        console.warn('Order PDF dispatch issue:', err);
+    }
+
+    // Fallback to JSON dispatch if multipart attachment was blocked
+    if (!sent) {
+        try {
+            const fallbackRes = await fetch("https://formsubmit.co/ajax/robinasati.author@gmail.com", {
+                method: "POST",
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    _subject: `New Order {${book}}`,
+                    "Order Reference": orderId,
+                    "Name": fullName,
+                    "Email ID": email,
+                    "Phone Number": phone,
+                    "Address": address,
+                    "Book Selected": `${book} (Author Signed Paperback)`,
+                    "Quantity": String(quantity),
+                    "MRP per Copy": formatRsText(BOOK_MRP_RS),
+                    "Subtotal": formatRsText(subtotal),
+                    "Coupon Code Applied": `${COUPON_CODE} (10% Discount)`,
+                    "Discount": `- ${formatRsText(discount)}`,
+                    "Total Amount Payable": formatRsText(total),
+                    "Payment Mode": paymentMode,
+                    _template: "table",
+                    _captcha: "false"
+                })
+            });
+            if (fallbackRes.ok) sent = true;
+        } catch (err2) {
+            console.warn('Fallback order dispatch issue:', err2);
+        }
+    }
+
+    if (sent) {
+        recordSubmission(orderKey);
     }
 
     form.reset();
@@ -1504,5 +1737,6 @@ async function handleContact(e) {
     }
 }
 </script>
+<script type="module" src="/src/main.tsx"></script>
 </body>
 </html>
