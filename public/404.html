@@ -1005,8 +1005,7 @@ Thank you for subscribing! Look out for your first letter soon.
 </div>
 
 <div class="contact-form">
-<h3 style="font-family:'Source Serif 4',serif; margin-bottom:8px;">Send a Direct Message</h3>
-<p style="font-size:0.85rem; color:var(--muted); margin-bottom:18px;">Direct messages are forwarded straight to Robin's inbox at <strong style="color:var(--text);">robinasati.author@gmail.com</strong>.</p>
+<h3 style="font-family:'Source Serif 4',serif; margin-bottom:18px;">Send a Direct Message</h3>
 <form id="directContactForm" onsubmit="handleContact(event)">
 <label for="contactName" style="font-size:0.8rem; font-weight:600; color:var(--muted); text-transform:uppercase;">Your Name</label>
 <input type="text" id="contactName" name="name" placeholder="Jane Doe" required>
@@ -1983,7 +1982,7 @@ async function handleContact(e) {
             statusDiv.style.background = 'rgba(16, 185, 129, 0.12)';
             statusDiv.style.border = '1px solid rgba(16, 185, 129, 0.35)';
             statusDiv.style.color = '#10b981';
-            statusDiv.innerHTML = '✓ <strong>Message sent successfully!</strong> Your message was forwarded to <em>robinasati.author@gmail.com</em>. Robin will get back to you shortly.';
+            statusDiv.innerHTML = '✓ <strong>Message sent successfully!</strong> The team will get back to you shortly.';
         }
     } catch (err) {
         // Fallback: mailto link ensuring message reaches Robin even if activation is pending or blocked
