@@ -849,7 +849,18 @@ The Distance to Yesterday is a journey through memory, love, and time. In these 
 <div class="cards">
   <div class="card">
     <div>
-      <div style="font-size: 0.8rem; color: var(--muted); margin-bottom: 6px;">8 min read • August 2026</div>
+      <div style="font-size: 0.8rem; color: var(--muted); margin-bottom: 6px;">4 min read • Essay</div>
+      <h3 style="font-size: 1.35rem;">The Bureaucracy of Nostalgia (And Why We Still Write Things Down)</h3>
+      <p style="font-size: 0.95rem; line-height: 1.6; color: var(--muted); margin-top: 8px;">
+        If there is one thing modern civilization has perfected, it is the art of keeping receipts. Yet try asking your search bar to find the exact afternoon a childhood street suddenly felt smaller than you remembered...
+      </p>
+    </div>
+    <button class="btn-small" style="margin-top: 15px;" onclick="openEssayModal(2)">Read Essay →</button>
+  </div>
+
+  <div class="card">
+    <div>
+      <div style="font-size: 0.8rem; color: var(--muted); margin-bottom: 6px;">8 min read • Essay</div>
       <h3 style="font-size: 1.35rem;">The Mahabharata as a Mirror</h3>
       <p style="font-size: 0.95rem; line-height: 1.6; color: var(--muted); margin-top: 8px;">
         The older I get, the less interested I become in reading the Mahabharata as history and the more interested I become in reading it as a map of human nature. Many of the qualities attributed to its characters can be read as symbols...
@@ -1214,7 +1225,7 @@ function filterReading(status, btn) {
 const essayData = [
     {
         title: "The Mahabharata as a Mirror",
-        meta: "8 min read • August 2026 • Philosophy & Epics",
+        meta: "8 min read • Philosophy & Epics",
         content: `<p style="margin-bottom: 16px;">The older I get, the less interested I become in reading the Mahabharata as history and the more interested I become in reading it as a map of human nature.</p>
 
         <p style="margin-bottom: 16px;">Perhaps this is why the epic continues to endure. It is not because it provides definitive answers, but because its characters seem to contain more than one truth. Every generation discovers its own Mahabharata. Every reader finds a different lesson hidden beneath the familiar story.</p>
@@ -1329,6 +1340,29 @@ const essayData = [
         <p style="margin-bottom: 16px;">As the pigeons fluttered around their feet, the old man realized something he had never understood before. For years, he believed he was waiting for someone. But somewhere along the way, the waiting had changed into something else. He was no longer sitting on that bench because he hoped someone would return. He sat there because his presence had become part of other people’s stories.</p>
 
         <p style="margin-bottom: 16px;">And in that quiet moment, surrounded by laughter, memories, and the promise of tomorrow, he understood that becoming the reason someone returns is sometimes a far happier ending than the one you were waiting for.</p>`
+    },
+    {
+        title: "The Bureaucracy of Nostalgia (And Why We Still Write Things Down)",
+        meta: "4 min read • Essays & Reflections",
+        content: `<p style="margin-bottom: 16px;">If there is one thing modern civilization has perfected, it is the art of keeping receipts.</p>
+
+        <p style="margin-bottom: 16px;">Our phones know how many steps we took on a rainy Tuesday three years ago. Our cloud drives hold high-resolution photographs of restaurant menus we never ordered from, screenshots of arguments we forgot we won, and boarding passes for flights that landed on time. By every measurable metric, nothing is ever truly lost anymore. We have outsourced our memory to server farms, neatly indexed by date, location, and facial recognition.</p>
+
+        <p style="margin-bottom: 16px;">And yet, try asking your search bar to find the exact afternoon a childhood street suddenly felt smaller than you remembered. Or the specific weight of a quiet house right after everyone leaves.</p>
+
+        <p style="margin-bottom: 16px;">There is a peculiar comedy in how hard we try to audit our own lives. We build elaborate systems—spreadsheets, calendars, five-year plans, notification badges—convinced that if we just label the folders properly, chaos will politely wait outside. Anyone who has ever stood in line at a government counter with three photocopies of a document only to be asked for a fourth knows that systems do not exist to solve problems; they exist to admire their own paperwork.</p>
+
+        <p style="margin-bottom: 16px;">Somewhere along the way, we started treating our inner lives with the same administrative zeal. We track our sleep scores to see if we are rested. We count words to see if we are productive. We measure distances in kilometers and minutes, forgetting that the distance to yesterday has nothing to do with geography and everything to do with what we chose not to say at the time.</p>
+
+        <p style="margin-bottom: 16px;">That gap between what can be measured and what is actually felt is the only reason I write.</p>
+
+        <p style="margin-bottom: 16px;">Poetry, at its best, is an act of mild rebellion against efficiency. A poem refuses to summarize. It will not give you three bullet points on heartbreak or an executive summary of autumn. It insists that you slow down and sit inside a single image until it begins to ache or make you laugh, preferably both at once.</p>
+
+        <p style="margin-bottom: 16px;">Satire, on the other hand, is what happens when you hold a mirror up to the machinery of the world and watch it take itself far too seriously. Whether it is a minor clerk wielding a rubber stamp like a scepter or an algorithm trying to predict human longing, absurdity is rarely something a writer has to invent. You mostly just have to transcribe it without blinking.</p>
+
+        <p style="margin-bottom: 16px;">When I put together <em>The Distance to Yesterday</em>, I wasn’t trying to build an archive. I was trying to catch the things that slip through the cracks of a well-organized life: the half-finished conversations, the quiet resilience of ordinary people, and the strange comfort of realizing that everyone else is improvising, too.</p>
+
+        <p style="margin-bottom: 16px;">We spend so much of our waking hours proving we were here, signing forms, updating statuses, leaving digital footprints. Writing is a quieter kind of proof. It doesn't ask for verification, and it doesn't care about metrics. It just leaves a light on in a room and waits for someone else to walk in and recognize the furniture.</p>`
     }
 ];
 
