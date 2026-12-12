@@ -1707,6 +1707,7 @@ async function handleSignedOrder(e) {
     formData.append('attachment', pdfBlob, pdfFileName);
 
     let sent = false;
+    let appsScriptError = '';
     let failureReason = '';
     let serverRejectedExplicitly = false;
 
@@ -1737,11 +1738,13 @@ async function handleSignedOrder(e) {
             if (appsScriptRes.success) {
                 sent = true;
             } else if (appsScriptRes.message) {
-                failureReason = appsScriptRes.message;
+                appsScriptError = appsScriptRes.message;
+                failureReason = appsScriptError;
             }
         } catch (err) {
             console.warn('Google Apps Script dispatch issue:', err);
-            failureReason = err && err.message ? err.message : 'Google Apps Script request failed';
+            appsScriptError = err && err.message ? err.message : 'Google Apps Script request failed';
+            failureReason = appsScriptError;
         }
     }
 
@@ -1758,16 +1761,14 @@ async function handleSignedOrder(e) {
             if (isFormSubmitOk(response, result)) {
                 sent = true;
             } else {
-                if (result && result.message) {
-                    failureReason = result.message;
-                    serverRejectedExplicitly = true;
-                } else {
-                    failureReason = `Server returned status ${response.status}`;
-                }
+                const fsMsg = (result && result.message) ? result.message : `Server returned status ${response.status}`;
+                if (result && result.message) serverRejectedExplicitly = true;
+                failureReason = appsScriptError ? `Apps Script: ${appsScriptError} | FormSubmit: ${fsMsg}` : fsMsg;
             }
         } catch (err) {
             console.warn('Order PDF dispatch issue:', err);
-            failureReason = err && err.message ? err.message : 'Network error';
+            const fsErr = err && err.message ? err.message : 'Network error';
+            failureReason = appsScriptError ? `Apps Script: ${appsScriptError} | FormSubmit: ${fsErr}` : fsErr;
         }
     }
 
@@ -1836,7 +1837,7 @@ async function handleSignedOrder(e) {
             ].join('\n');
             const mailtoUrl = `mailto:robinasati.author@gmail.com?subject=${encodeURIComponent(`New Order {${book}}`)}&body=${encodeURIComponent(emailBody)}`;
             const escHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-            const isActivationMsg = /activation|activate/i.test(failureReason);
+            const isActivationMsg = !/Apps Script:/i.test(failureReason) && /activation|activate/i.test(failureReason);
             const reasonHint = isActivationMsg
                 ? 'The form endpoint needs one-time activation: please open the <strong>"Activate Form"</strong> email sent by FormSubmit to <strong>robinasati.author@gmail.com</strong> (check Spam/Updates) and click the activation link.'
                 : (failureReason ? `Reason: ${escHtml(failureReason)}` : 'Could not reach the email delivery service.');
@@ -1899,12 +1900,17 @@ async function handleNewsletter(e) {
     if (btn) btn.disabled = true;
     try {
         let subscribed = false;
+        let appsScriptError = '';
         if (GOOGLE_APPS_SCRIPT_URL && GOOGLE_APPS_SCRIPT_URL.trim()) {
             const appsScriptRes = await postToAppsScript({
                 type: 'newsletter',
                 email: email
-            }).catch(() => ({ success: false }));
-            if (appsScriptRes.success) subscribed = true;
+            }).catch((err) => ({ success: false, message: err && err.message ? err.message : 'Network error' }));
+            if (appsScriptRes.success) {
+                subscribed = true;
+            } else if (appsScriptRes.message) {
+                appsScriptError = appsScriptRes.message;
+            }
         }
 
         if (!subscribed) {
@@ -1925,7 +1931,8 @@ async function handleNewsletter(e) {
             if (response.ok && result && (result.success === "true" || result.success === true)) {
                 subscribed = true;
             } else {
-                throw new Error((result && result.message) || 'Subscription could not be delivered.');
+                const fsMsg = (result && result.message) || 'Subscription could not be delivered.';
+                throw new Error(appsScriptError ? `Apps Script: ${appsScriptError} | FormSubmit: ${fsMsg}` : fsMsg);
             }
         }
 
@@ -1972,14 +1979,19 @@ async function handleContact(e) {
 
     try {
         let delivered = false;
+        let appsScriptError = '';
         if (GOOGLE_APPS_SCRIPT_URL && GOOGLE_APPS_SCRIPT_URL.trim()) {
             const appsScriptRes = await postToAppsScript({
                 type: 'contact',
                 name,
                 email,
                 message
-            }).catch(() => ({ success: false }));
-            if (appsScriptRes.success) delivered = true;
+            }).catch((err) => ({ success: false, message: err && err.message ? err.message : 'Network error' }));
+            if (appsScriptRes.success) {
+                delivered = true;
+            } else if (appsScriptRes.message) {
+                appsScriptError = appsScriptRes.message;
+            }
         }
 
         if (!delivered) {
@@ -2005,7 +2017,8 @@ async function handleContact(e) {
             if (response.ok && result && (result.success === "true" || result.success === true)) {
                 delivered = true;
             } else {
-                throw new Error((result && result.message) || 'Submission failed');
+                const fsMsg = (result && result.message) || 'Submission failed';
+                throw new Error(appsScriptError ? `Apps Script: ${appsScriptError} | FormSubmit: ${fsMsg}` : fsMsg);
             }
         }
 
@@ -2022,7 +2035,7 @@ async function handleContact(e) {
         // Fallback: mailto link ensuring message reaches Robin even if activation is pending or blocked
         const escHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
         const reason = err && err.message ? err.message : 'Unable to send automatically';
-        const isActivationMsg = /activation|activate/i.test(reason);
+        const isActivationMsg = !/Apps Script:/i.test(reason) && /activation|activate/i.test(reason);
         const hint = isActivationMsg
             ? 'FormSubmit requires clicking the <strong>"Activate Form"</strong> email in <em>robinasati.author@gmail.com</em> (check Spam/Updates) before automatic forwarding works.'
             : escHtml(reason);
